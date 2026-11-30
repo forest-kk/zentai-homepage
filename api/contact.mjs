@@ -69,19 +69,33 @@ const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/sit
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
 
-// Turnstile の確認（人が操作したか）を Cloudflare に問い合わせる
+// Turnstile の確認（人が操作したか）を Cloudflare に問い合わせる。結果は "ok" / "ng"（送る人側の問題）/ "config"（秘密鍵の問題）。
+// 落ちたときは理由（Cloudflare の error-codes）をログに残す。入力内容やトークンそのものは残さない
 async function verifyTurnstile(token, secret, request) {
-  if (typeof token !== "string" || token === "" || token.length > MAX_TOKEN_LENGTH) return false;
+  if (typeof token !== "string" || token === "") {
+    console.warn("Turnstile: 確認のトークンがありません（確認が終わる前の送信、または画面以外からの送信）");
+    return "ng";
+  }
+  if (token.length > MAX_TOKEN_LENGTH) {
+    console.warn("Turnstile: トークンが長すぎます");
+    return "ng";
+  }
   const params = new URLSearchParams({ secret, response: token });
   const ip = request.headers.get("cf-connecting-ip") || (request.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   if (ip) params.set("remoteip", ip);
   try {
     const res = await fetch(TURNSTILE_VERIFY_URL, { method: "POST", body: params });
-    if (!res.ok) return false;
-    const data = await res.json();
-    return data?.success === true;
+    // 鍵の間違いなどでは 400 と一緒に理由が返るので、成否にかかわらず中身を読む
+    const data = await res.json().catch(() => null);
+    if (data?.success === true) return "ok";
+    // 例: invalid-input-secret（秘密鍵の間違い）、timeout-or-duplicate（期限切れ・使い回し）、invalid-input-response（偽のトークン）
+    const codes = Array.isArray(data?.["error-codes"]) ? data["error-codes"] : [];
+    console.warn(`Turnstile: 確認に失敗しました (status: ${res.status}, ${codes.join(",") || "理由不明"})`);
+    // 秘密鍵の間違い・未設定は、送る人が何度やり直しても通らない＝こちらの設定の問題
+    return codes.some((c) => c === "invalid-input-secret" || c === "missing-input-secret") ? "config" : "ng";
   } catch {
-    return false;
+    console.warn("Turnstile: Cloudflare への照会中にエラーが発生しました");
+    return "ng";
   }
 }
 
@@ -131,8 +145,12 @@ export async function handleContact(request, env) {
 
   // 迷惑送信対策（秘密鍵が設定されているときだけ確かめる）
   if (env.TURNSTILE_SECRET_KEY) {
-    const passed = await verifyTurnstile(body.turnstileToken, env.TURNSTILE_SECRET_KEY, request);
-    if (!passed) return json({ error: "送信の確認ができませんでした", code: "turnstile" }, 400);
+    const result = await verifyTurnstile(body.turnstileToken, env.TURNSTILE_SECRET_KEY.trim(), request);
+    if (result === "config") {
+      console.error("Turnstile: 秘密鍵（TURNSTILE_SECRET_KEY）が正しくありません。Vercel の環境変数を確かめてください");
+      return json({ error: "送信の確認が正しく設定されていません" }, 503);
+    }
+    if (result !== "ok") return json({ error: "送信の確認ができませんでした", code: "turnstile" }, 400);
   }
 
   const apiKey = env.RESEND_API_KEY;
