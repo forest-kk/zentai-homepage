@@ -384,6 +384,48 @@
         </div>
       </div>
     </div>
+    <div class="container cf-wrap" data-reveal>
+      <form class="cf" id="contactForm" action="#" method="post">
+        <h3 class="cf-title">フォームでのお問い合わせ</h3>
+        <p class="cf-note"><span class="cf-req">*</span> は必須項目です。内容を確認のうえ、担当者よりご連絡いたします。</p>
+        <div class="cf-grid">
+          <div class="cf-field">
+            <label for="cf-name">お名前<span class="cf-req" aria-hidden="true">*</span></label>
+            <input id="cf-name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="山田 太郎">
+          </div>
+          <div class="cf-field">
+            <label for="cf-company">会社名・団体名</label>
+            <input id="cf-company" name="company" type="text" maxlength="200" autocomplete="organization" placeholder="株式会社〇〇">
+          </div>
+          <div class="cf-field">
+            <label for="cf-email">メールアドレス<span class="cf-req" aria-hidden="true">*</span></label>
+            <input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="example@company.co.jp">
+          </div>
+          <div class="cf-field">
+            <label for="cf-tel">電話番号</label>
+            <input id="cf-tel" name="tel" type="tel" maxlength="50" autocomplete="tel" placeholder="0968-00-0000">
+          </div>
+          <div class="cf-field cf-full">
+            <label for="cf-message">お問い合わせ内容<span class="cf-req" aria-hidden="true">*</span></label>
+            <textarea id="cf-message" name="message" required maxlength="5000" rows="6" placeholder="ご相談・ご質問の内容をご記入ください"></textarea>
+          </div>
+          <div class="cf-hp" aria-hidden="true">
+            <label for="cf-website">website</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+        </div>
+        <div class="cf-consent">
+          <input id="cf-privacy" name="privacyConsent" type="checkbox" required value="同意する">
+          <label for="cf-privacy"><a href="https://www.forest-kk.co.jp/privacy/" target="_blank" rel="noopener">個人情報保護方針</a>に同意する<span class="cf-req" aria-hidden="true">*</span></label>
+        </div>
+        <p class="cf-error" id="cfError" role="alert" hidden>送信できませんでした。お手数ですが、お電話（<a href="tel:0968-32-3101">0968-32-3101</a>）または <a href="mailto:info@forest-kk.co.jp">info@forest-kk.co.jp</a> へ直接ご連絡ください。</p>
+        <button class="btn btn-fill cf-submit" type="submit"><span class="cf-idle">送信する</span><span class="cf-busy" hidden>送信中…</span></button>
+      </form>
+      <div class="cf-done" id="cfDone" role="status" tabindex="-1" hidden>
+        <p class="cf-done-title">送信しました。ありがとうございます。</p>
+        <p>内容を確認のうえ、担当者より折り返しご連絡いたします。</p>
+      </div>
+    </div>
   </section>
 
 </main>

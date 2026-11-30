@@ -1077,3 +1077,44 @@ html[lang="en"] .hero-side { letter-spacing: .18em; }
 html[lang="en"] .tategaki { letter-spacing: .12em; }
 /* 英単語が枠からはみ出さないように */
 html[lang="en"] main { overflow-wrap: break-word; }
+
+/* ============================================================
+   お問い合わせフォーム（トップの CONTACT 欄）
+   ============================================================ */
+.cf-wrap { margin-top: clamp(var(--s-40), 6vw, var(--s-72)); }
+.cf, .cf-done {
+  background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-card);
+  padding: clamp(var(--s-24), 4vw, var(--s-40));
+}
+.cf-title { font-size: clamp(18px, 1.6vw, 21px); font-weight: 700; color: var(--text); }
+.cf-note { margin-top: var(--s-8); font-size: 13px; color: var(--text-muted); }
+.cf-req { color: #C2412D; margin-left: 2px; }
+.cf-grid { margin-top: var(--s-24); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-20) var(--s-24); }
+.cf-full { grid-column: 1 / -1; }
+.cf-field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+.cf-field input, .cf-field textarea {
+  width: 100%; font: inherit; font-size: 15px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px;
+  padding: 12px 14px; transition: border-color .2s, background .2s;
+}
+.cf-field textarea { resize: vertical; min-height: 150px; line-height: 1.7; }
+.cf-field input::placeholder, .cf-field textarea::placeholder { color: var(--text-muted); opacity: .6; }
+.cf-field input:focus, .cf-field textarea:focus { outline: none; border-color: var(--accent); background: var(--canvas); }
+.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-consent { margin-top: var(--s-24); display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text); }
+.cf-consent input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--action); }
+.cf-consent a, .cf-error a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 2px; }
+.cf-error {
+  margin-top: var(--s-20); padding: 12px 16px; border-radius: 8px; font-size: 14px; line-height: 1.7;
+  background: #FDF1EE; border: 1px solid #F0C9BF; color: var(--text);
+}
+.cf-submit { margin-top: var(--s-24); min-width: 200px; justify-content: center; border: 0; cursor: pointer; font: inherit; }
+.cf-submit[disabled] { opacity: .6; cursor: not-allowed; }
+.cf-done { text-align: center; }
+.cf-done:focus { outline: none; }
+.cf-done-title { font-size: 18px; font-weight: 700; color: var(--action-deep); margin-bottom: var(--s-8); }
+.cf-done p:not(.cf-done-title) { color: var(--text-muted); font-size: 14px; }
+@media (max-width: 640px) {
+  .cf-grid { grid-template-columns: 1fr; }
+  .cf-submit { width: 100%; }
+}
