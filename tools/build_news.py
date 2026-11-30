@@ -56,6 +56,8 @@ HEAD_LINKS = grab(r'<meta name="theme-color".*?<link rel="stylesheet" href="css/
 LOADER = grab(r'<div class="loader".*?\n</div>\n')
 CHROME = grab(r'<div class="cursor-dot".*?<div class="progress"[^>]*></div>')
 HEADER = grab(r'<header class="site-header".*?</header>')
+# お知らせには英語版が無いので、ヘッダーの「EN」は英語版のトップへ（tools/build_en.py の決まりと同じ）
+HEADER = re.sub(r'(<a class="lang-switch" href=")en/[^"]*', r'\1en/index.html', HEADER)
 MOBILE = grab(r'<div class="mobile-menu".*?\n</div>')
 FOOTER = grab(r'<footer class="site-footer">.*?</footer>')
 TOTOP = grab(r'<button class="to-top".*?</button>')

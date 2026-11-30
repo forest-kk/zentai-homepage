@@ -478,48 +478,87 @@
 })();
 
 
-/* ---------- お問い合わせフォーム（トップの CONTACT 欄だけで動く） ---------- */
+/* ---------- お問い合わせ・採用エントリーのフォーム ---------- */
+// <form class="cf" data-form="contact|entry"> を探して動かす（お問い合わせページ・採用ページ）。
 // 送信は /api/contact（api/contact.mjs）へ。画面の文字は HTML 側に日本語・英語で書いてあり、
-// ここでは表示・非表示を切り替えるだけ（ブラウザの自動翻訳が文字を書き換えても壊れないように）
+// ここでは表示・非表示を切り替えるだけ（ブラウザの自動翻訳が文字を書き換えても壊れないように）。
+//
+// 迷惑送信対策（Cloudflare Turnstile）: 下の TURNSTILE_SITEKEY にサイトキー（公開してよい方の鍵）を
+// 入れると、送信ボタンの上に確認欄が出る。空のあいだは何も読み込まない。
 (() => {
   "use strict";
-  const form = document.getElementById("contactForm");
-  if (!form) return;
-  const done = document.getElementById("cfDone");
-  const error = document.getElementById("cfError");
-  const button = form.querySelector(".cf-submit");
-  const idle = form.querySelector(".cf-idle");
-  const busy = form.querySelector(".cf-busy");
+  const TURNSTILE_SITEKEY = "";
 
-  const setBusy = (on) => {
-    button.disabled = on;
-    button.setAttribute("aria-busy", on ? "true" : "false");
-    idle.hidden = on;
-    busy.hidden = !on;
-  };
+  const forms = [...document.querySelectorAll("form.cf[data-form]")];
+  if (!forms.length) return;
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    error.hidden = true;
-    if (!form.reportValidity()) return;
-    setBusy(true);
-
-    const payload = { lang: document.documentElement.lang === "en" ? "en" : "ja" };
-    new FormData(form).forEach((v, k) => { if (typeof v === "string") payload[k] = v; });
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+  // Turnstile の確認欄を、各フォームの送信ボタンの上に出す
+  const widgets = new Map();
+  if (TURNSTILE_SITEKEY) {
+    forms.forEach((form) => {
+      const box = document.createElement("div");
+      box.className = "cf-turnstile";
+      form.querySelector(".cf-submit").before(box);
+      widgets.set(form, { box, id: null });
+    });
+    window.fkTurnstileReady = () => {
+      widgets.forEach((w) => {
+        w.id = window.turnstile.render(w.box, {
+          sitekey: TURNSTILE_SITEKEY,
+          language: document.documentElement.lang === "en" ? "en" : "ja",
+        });
       });
-      if (!res.ok) throw new Error(`status ${res.status}`);
-      form.hidden = true;
-      done.hidden = false;
-      done.focus();
-    } catch (_) {
-      error.hidden = false;
-      setBusy(false);
-    }
+    };
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=fkTurnstileReady";
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  forms.forEach((form) => {
+    const done = form.parentElement.querySelector(".cf-done");
+    const error = form.querySelector(".cf-error");
+    const button = form.querySelector(".cf-submit");
+    const idle = form.querySelector(".cf-idle");
+    const busy = form.querySelector(".cf-busy");
+
+    const setBusy = (on) => {
+      button.disabled = on;
+      button.setAttribute("aria-busy", on ? "true" : "false");
+      idle.hidden = on;
+      busy.hidden = !on;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      if (!form.reportValidity()) return;
+      setBusy(true);
+
+      const payload = { form: form.dataset.form, lang: document.documentElement.lang === "en" ? "en" : "ja" };
+      new FormData(form).forEach((v, k) => {
+        if (typeof v === "string" && k !== "cf-turnstile-response") payload[k] = v;
+      });
+      const w = widgets.get(form);
+      if (w && w.id !== null) payload.turnstileToken = window.turnstile.getResponse(w.id) || "";
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch (_) {
+        error.hidden = false;
+        setBusy(false);
+        // 確認は1回きりなので、送り直せるように新しくする
+        if (w && w.id !== null) window.turnstile.reset(w.id);
+      }
+    });
   });
 })();
