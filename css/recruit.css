@@ -278,3 +278,7 @@
   .rc-work-card { grid-template-columns: 1fr; }
   .rc-work-card img { min-height: 0; aspect-ratio: 16/10; height: auto; }
 }
+
+/* エントリーフォーム（ENTRY 欄の下。暗い背景の上に白いカードで置く） */
+.rc-entry-form { width: 100%; max-width: 820px; text-align: left; }
+.rc-entry-form .cf { border-color: transparent; }

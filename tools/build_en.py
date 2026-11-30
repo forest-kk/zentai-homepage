@@ -23,7 +23,7 @@ EN = ROOT / "en"
 EN_PAGES = [
     "index.html", "company.html", "sustainability.html", "office.html", "links.html",
     "wood.html", "logistics.html", "transport.html", "tire.html", "weaving.html",
-    "hotel.html", "realestate.html", "solar.html",
+    "hotel.html", "realestate.html", "solar.html", "contact.html",
 ]
 # 日本語だけのページ（英語版から ../ で日本語版へ飛ばす）
 JA_ONLY = ["recruit.html", "workstyle.html", "news.html"]
@@ -75,7 +75,7 @@ def header_en(page):
 {nav}
   </nav>
   {lang_switch_en(page)}
-  <a class="header-cta magnetic" href="index.html#contact">Contact</a>
+  <a class="header-cta magnetic" href="contact.html">Contact</a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </header>"""
 
@@ -87,7 +87,7 @@ def mobile_en(page):
         ("office.html", "Locations"),
         ("sustainability.html", "Safety &amp; Environment"),
         ("links.html", "Links"),
-        ("index.html#contact", "Contact"),
+        ("contact.html", "Contact"),
         (f"../{page}", "日本語"),
     ]
     nav = "\n".join(
@@ -122,7 +122,7 @@ def footer_en(ja_footer):
         <a href="../recruit.html" hreflang="ja"{EXT}>Careers (Japanese)</a>
         <a href="../workstyle.html" hreflang="ja"{EXT}>Working at FOREST (Japanese)</a>
         <a href="links.html">Links</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="foot-sns-wrap">
         <p class="foot-sns-label">Follow us</p>

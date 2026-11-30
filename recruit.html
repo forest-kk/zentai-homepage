@@ -49,7 +49,7 @@
     <a href="#entry">募集要項</a>
   </nav>
   <a class="rc-corp-link" href="index.html" target="_blank" rel="noopener">コーポレートサイト<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <a class="header-cta magnetic" href="#entry">エントリー</a>
+  <a class="header-cta magnetic" href="#entry-form">エントリー</a>
   <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span></button>
 </header>
 
@@ -284,6 +284,73 @@
         </a>
       </div>
       <p class="rc-cta-note" data-reveal data-delay="0.55">受付時間 平日 8:30〜17:30／担当：総務部</p>
+      <div class="cf-wrap rc-entry-form" id="entry-form" data-reveal>
+        <form class="cf" data-form="entry" action="#" method="post">
+          <h3 class="cf-title">フォームでエントリー</h3>
+          <p class="cf-note"><span class="cf-req">*</span> は必須項目です。内容を確認のうえ、総務部の担当者よりご連絡いたします。</p>
+          <div class="cf-grid">
+            <div class="cf-field">
+              <label for="en-name">お名前<span class="cf-req" aria-hidden="true">*</span></label>
+              <input id="en-name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="山田 太郎">
+            </div>
+            <div class="cf-field">
+              <label for="en-kana">ふりがな<span class="cf-req" aria-hidden="true">*</span></label>
+              <input id="en-kana" name="kana" type="text" required maxlength="100" placeholder="やまだ たろう">
+            </div>
+            <div class="cf-field">
+              <label for="en-email">メールアドレス<span class="cf-req" aria-hidden="true">*</span></label>
+              <input id="en-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="example@mail.com">
+            </div>
+            <div class="cf-field">
+              <label for="en-tel">電話番号<span class="cf-req" aria-hidden="true">*</span></label>
+              <input id="en-tel" name="tel" type="tel" required maxlength="50" autocomplete="tel" placeholder="090-0000-0000">
+            </div>
+            <div class="cf-field">
+              <label for="en-workstyle">希望の働き方<span class="cf-req" aria-hidden="true">*</span></label>
+              <select id="en-workstyle" name="workstyle" required>
+                <option value="">選んでください</option>
+                <option>正社員</option>
+                <option>パート・アルバイト</option>
+                <option>インターンシップ</option>
+                <option>まだ決めていない・相談したい</option>
+              </select>
+            </div>
+            <div class="cf-field">
+              <label for="en-division">興味のある事業部</label>
+              <select id="en-division" name="division">
+                <option value="">選んでください（任意）</option>
+                <option>木材</option>
+                <option>物流・包装</option>
+                <option>運送</option>
+                <option>タイヤ販売</option>
+                <option>織布</option>
+                <option>ホテル</option>
+                <option>不動産</option>
+                <option>太陽光発電</option>
+                <option>特に決めていない</option>
+              </select>
+            </div>
+            <div class="cf-field cf-full">
+              <label for="en-message">ご質問・自己PRなど</label>
+              <textarea id="en-message" name="message" maxlength="5000" rows="5" placeholder="聞いてみたいこと、希望の勤務地や時間帯など、自由にご記入ください（任意）"></textarea>
+            </div>
+            <div class="cf-hp" aria-hidden="true">
+              <label for="en-website">website</label>
+              <input id="en-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+          </div>
+          <div class="cf-consent">
+            <input id="en-privacy" name="privacyConsent" type="checkbox" required value="同意する">
+            <label for="en-privacy"><a href="https://www.forest-kk.co.jp/privacy/" target="_blank" rel="noopener">個人情報保護方針</a>に同意する<span class="cf-req" aria-hidden="true">*</span></label>
+          </div>
+          <p class="cf-error" role="alert" hidden>送信できませんでした。お手数ですが、お電話（<a href="tel:0968-32-3101">0968-32-3101</a>）または <a href="mailto:info@forest-kk.co.jp">info@forest-kk.co.jp</a> へ直接ご連絡ください。</p>
+          <button class="btn btn-fill cf-submit" type="submit"><span class="cf-idle">エントリーする</span><span class="cf-busy" hidden>送信中…</span></button>
+        </form>
+        <div class="cf-done" role="status" tabindex="-1" hidden>
+          <p class="cf-done-title">エントリーを受け付けました。ありがとうございます。</p>
+          <p>内容を確認のうえ、総務部の担当者よりご連絡いたします。</p>
+        </div>
+      </div>
     </div>
   </section>
 
