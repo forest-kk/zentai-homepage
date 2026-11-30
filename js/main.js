@@ -518,7 +518,8 @@
 
   forms.forEach((form) => {
     const done = form.parentElement.querySelector(".cf-done");
-    const error = form.querySelector(".cf-error");
+    const error = form.querySelector(".cf-error:not(.cf-check)");
+    const check = form.querySelector(".cf-check"); // 確認（Turnstile）が済んでいないときの案内
     const button = form.querySelector(".cf-submit");
     const idle = form.querySelector(".cf-idle");
     const busy = form.querySelector(".cf-busy");
@@ -533,15 +534,24 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       error.hidden = true;
+      if (check) check.hidden = true;
       if (!form.reportValidity()) return;
+
+      // 確認欄があるのに、まだ確認が済んでいなければ送らずに案内する
+      const w = widgets.get(form);
+      const token = w && w.id !== null ? window.turnstile.getResponse(w.id) || "" : "";
+      if (w && !token) {
+        // 確認欄そのものが読み込めていない（広告ブロック等）ときは、電話・メールの案内を出す
+        if (w.id !== null && check) check.hidden = false; else error.hidden = false;
+        return;
+      }
       setBusy(true);
 
       const payload = { form: form.dataset.form, lang: document.documentElement.lang === "en" ? "en" : "ja" };
       new FormData(form).forEach((v, k) => {
         if (typeof v === "string" && k !== "cf-turnstile-response") payload[k] = v;
       });
-      const w = widgets.get(form);
-      if (w && w.id !== null) payload.turnstileToken = window.turnstile.getResponse(w.id) || "";
+      if (w) payload.turnstileToken = token;
 
       try {
         const res = await fetch("/api/contact", {
@@ -549,12 +559,15 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        if (!res.ok) throw new Error(`status ${res.status}`);
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.code === "turnstile" ? "turnstile" : `status ${res.status}`);
+        }
         form.hidden = true;
         done.hidden = false;
         done.focus();
-      } catch (_) {
-        error.hidden = false;
+      } catch (err) {
+        if (err.message === "turnstile" && check) check.hidden = false; else error.hidden = false;
         setBusy(false);
         // 確認は1回きりなので、送り直せるように新しくする
         if (w && w.id !== null) window.turnstile.reset(w.id);
