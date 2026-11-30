@@ -185,3 +185,8 @@ main ol { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .dv-hero-fig img { animation: none; }
 }
+
+/* 運営会社のロゴを添えるとき（運送事業部のカリクなど） */
+.dv-name--logo { display: flex; align-items: center; gap: var(--s-20); flex-wrap: wrap; }
+.dv-co-logo { height: 44px; width: auto; display: block; }
+@media (max-width: 640px) { .dv-co-logo { height: 36px; } }
