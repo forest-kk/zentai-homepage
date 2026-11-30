@@ -119,8 +119,8 @@ def footer_en(ja_footer):
         <a href="index.html#business">Our Business</a>
         <a href="office.html">Locations</a>
         <a href="../news.html" hreflang="ja">News (Japanese)</a>
-        <a href="../recruit.html" hreflang="ja">Careers (Japanese)</a>
-        <a href="../workstyle.html" hreflang="ja">Working at FOREST (Japanese)</a>
+        <a href="../recruit.html" hreflang="ja"{EXT}>Careers (Japanese)</a>
+        <a href="../workstyle.html" hreflang="ja"{EXT}>Working at FOREST (Japanese)</a>
         <a href="links.html">Links</a>
         <a href="index.html#contact">Contact</a>
       </nav>
@@ -199,7 +199,8 @@ def main():
         raise SystemExit(f"en/ に訳したページがありません: {missing}")
     for p in EN_PAGES:
         build_en(p, ja_footer)
-    for p in EN_PAGES + ["recruit.html", "workstyle.html"]:
+    # 採用サイト（recruit.html / workstyle.html）は専用ヘッダーで英語版がないので EN 切替は入れない
+    for p in EN_PAGES:
         build_ja(p)
 
     # 取り残しの確認：英語版の本文に日本語が残っていないか
@@ -210,7 +211,7 @@ def main():
         left = sorted(set(JP.findall(s)))
         if left:
             print(f"注意: en/{p} に日本語が残っています: {''.join(left)[:40]}")
-    print(f"英語版 {len(EN_PAGES)} ページ・日本語版 {len(EN_PAGES) + 2} ページを更新")
+    print(f"英語版 {len(EN_PAGES)} ページ・日本語版 {len(EN_PAGES)} ページを更新")
 
 
 if __name__ == "__main__":
