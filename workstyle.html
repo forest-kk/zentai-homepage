@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/wood.css">
 <link rel="stylesheet" href="css/division.css">
 <link rel="stylesheet" href="css/workstyle.css">
+<link rel="stylesheet" href="css/recruit-site.css">
 </head>
 <body class="is-loading">
 
@@ -37,34 +38,35 @@
 <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="site-header" id="header">
-  <a class="brand" href="index.html" aria-label="株式会社フォレスト">
-    <img class="brand-logo" src="media/logo.png" width="1220" height="295" alt="株式会社フォレスト">
+<header class="site-header site-header--recruit" id="header">
+  <a class="brand rc-brand" href="recruit.html" aria-label="株式会社フォレスト 採用サイト">
+    <img class="brand-logo" src="media/logo.png" width="1220" height="295" alt="">
+    <span class="rc-brand-tag">採用サイト</span>
   </a>
-  <nav class="gnav" aria-label="メインナビゲーション">
-    <a href="company.html">会社概要</a>
-    <a href="index.html#business">事業紹介</a>
-    <a href="office.html">拠点</a>
-    <a href="news.html">お知らせ</a>
-    <a href="recruit.html" class="active">採用情報</a>
-    <a href="links.html">関連リンク</a>
+  <nav class="gnav" aria-label="採用サイトのナビゲーション">
+    <a href="recruit.html#about">会社を知る</a>
+    <a href="recruit.html#want">求める人</a>
+    <a href="recruit.html#voice">働く人の声</a>
+    <a href="recruit.html#charm">この会社の魅力</a>
+    <a href="workstyle.html" class="active">働く環境</a>
+    <a href="recruit.html#entry">募集要項</a>
   </nav>
-  <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" aria-label="English">EN</a>
-  <a class="header-cta magnetic" href="index.html#contact">お問い合わせ</a>
+  <a class="rc-corp-link" href="index.html" target="_blank" rel="noopener">コーポレートサイト<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="header-cta magnetic" href="recruit.html#entry">エントリー</a>
   <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span></button>
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
   <nav aria-label="モバイルナビゲーション">
-    <a href="company.html"><em>01</em>会社概要</a>
-    <a href="index.html#business"><em>02</em>事業紹介</a>
-    <a href="office.html"><em>03</em>拠点</a>
-    <a href="news.html"><em>04</em>お知らせ</a>
-    <a href="recruit.html"><em>05</em>採用情報</a>
-    <a href="links.html"><em>06</em>関連リンク</a>
-    <a href="index.html#contact"><em>07</em>お問い合わせ</a>
+    <a href="recruit.html#about"><em>01</em>会社を知る</a>
+    <a href="recruit.html#want"><em>02</em>求める人</a>
+    <a href="recruit.html#voice"><em>03</em>働く人の声</a>
+    <a href="recruit.html#charm"><em>04</em>この会社の魅力</a>
+    <a href="workstyle.html"><em>05</em>働く環境</a>
+    <a href="recruit.html#entry"><em>06</em>募集要項</a>
+    <a href="index.html" target="_blank" rel="noopener"><em>07</em>コーポレートサイトへ</a>
   </nav>
-  <p class="mm-foot">FOREST CO., LTD. — YAMAGA, KUMAMOTO</p>
+  <p class="mm-foot">FOREST CO., LTD. — RECRUIT</p>
 </div>
 
 <main id="top">
@@ -73,7 +75,7 @@
   <section class="dv-hero">
     <div class="container dv-hero-grid">
       <div>
-        <p class="wd-breadcrumb" data-reveal><a href="index.html">HOME</a><span>/</span><a href="recruit.html">採用情報</a><span>/</span><em>働く環境</em></p>
+        <p class="wd-breadcrumb" data-reveal><a href="index.html" target="_blank" rel="noopener">HOME</a><span>/</span><a href="recruit.html">採用情報</a><span>/</span><em>働く環境</em></p>
         <p class="s-eyebrow" data-reveal data-delay="0.06"><span class="dot"></span>WORK STYLE</p>
         <h1 class="dv-title">
           <span class="ht-line" data-split>安心して、</span>
@@ -151,7 +153,7 @@
           <figure><img src="media/workstyle/day-break.webp" width="720" height="450" loading="lazy" decoding="async" alt="休憩所でひと息つく社員"><figcaption>休憩</figcaption></figure>
         </div>
       </div>
-      <p class="ws-note" data-reveal>暑い時期は、職場ごとの環境に合わせて休憩を追加しています。<a href="sustainability.html#heat">熱中症対策について</a></p>
+      <p class="ws-note" data-reveal>暑い時期は、職場ごとの環境に合わせて休憩を追加しています。<a href="sustainability.html#heat" target="_blank" rel="noopener">熱中症対策について</a></p>
     </div>
   </section>
 
@@ -205,8 +207,8 @@
           <h3><span>03</span>健康・安全</h3>
           <ul>
             <li>定期健康診断<small>就労条件によっては年2回</small></li>
-            <li><a href="sustainability.html#heat">熱中症対策</a></li>
-            <li><a href="sustainability.html#rules">安全教育制度</a></li>
+            <li><a href="sustainability.html#heat" target="_blank" rel="noopener">熱中症対策</a></li>
+            <li><a href="sustainability.html#rules" target="_blank" rel="noopener">安全教育制度</a></li>
           </ul>
         </section>
         <section class="ws-benefit" data-reveal data-delay="0.18">
@@ -288,19 +290,18 @@
 <footer class="site-footer">
   <div class="container">
     <div class="foot-top">
-      <a class="brand brand--footer" href="index.html">
-        <img class="brand-logo" src="media/logo-white.png" width="1220" height="295" alt="株式会社フォレスト">
+      <a class="brand brand--footer rc-brand" href="recruit.html" aria-label="株式会社フォレスト 採用サイト">
+        <img class="brand-logo" src="media/logo-white.png" width="1220" height="295" alt="">
+        <span class="rc-brand-tag">採用サイト</span>
       </a>
       <nav class="foot-nav" aria-label="フッターナビゲーション">
-        <a href="company.html">会社概要</a>
-        <a href="sustainability.html">安全と環境</a>
-        <a href="index.html#business">事業紹介</a>
-        <a href="office.html">拠点</a>
-        <a href="news.html">お知らせ</a>
-        <a href="recruit.html">採用情報</a>
+        <a href="recruit.html#about">会社を知る</a>
+        <a href="recruit.html#want">求める人</a>
+        <a href="recruit.html#voice">働く人の声</a>
+        <a href="recruit.html#charm">この会社の魅力</a>
         <a href="workstyle.html">働く環境</a>
-        <a href="links.html">関連リンク</a>
-        <a href="index.html#contact">お問い合わせ</a>
+        <a href="recruit.html#entry">募集要項</a>
+        <a class="rc-foot-corp" href="index.html" target="_blank" rel="noopener">コーポレートサイトへ</a>
       </nav>
       <div class="foot-sns-wrap">
         <p class="foot-sns-label">公式SNS</p>

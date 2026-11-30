@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/recruit.css">
+<link rel="stylesheet" href="css/recruit-site.css">
 </head>
 <body class="is-loading rc-page">
 
@@ -34,34 +35,35 @@
 <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="site-header" id="header">
-  <a class="brand" href="index.html" aria-label="株式会社フォレスト">
-    <img class="brand-logo" src="media/logo.png" width="1220" height="295" alt="株式会社フォレスト">
+<header class="site-header site-header--recruit" id="header">
+  <a class="brand rc-brand" href="recruit.html" aria-label="株式会社フォレスト 採用サイト">
+    <img class="brand-logo" src="media/logo.png" width="1220" height="295" alt="">
+    <span class="rc-brand-tag">採用サイト</span>
   </a>
-  <nav class="gnav" aria-label="メインナビゲーション">
-    <a href="company.html">会社概要</a>
-    <a href="index.html#business">事業紹介</a>
-    <a href="office.html">拠点</a>
-    <a href="news.html">お知らせ</a>
-    <a href="recruit.html" class="active">採用情報</a>
-    <a href="links.html">関連リンク</a>
+  <nav class="gnav" aria-label="採用サイトのナビゲーション">
+    <a href="#about">会社を知る</a>
+    <a href="#want">求める人</a>
+    <a href="#voice">働く人の声</a>
+    <a href="#charm">この会社の魅力</a>
+    <a href="workstyle.html">働く環境</a>
+    <a href="#entry">募集要項</a>
   </nav>
-  <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" aria-label="English">EN</a>
+  <a class="rc-corp-link" href="index.html" target="_blank" rel="noopener">コーポレートサイト<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <a class="header-cta magnetic" href="#entry">エントリー</a>
   <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span></button>
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
   <nav aria-label="モバイルナビゲーション">
-    <a href="company.html"><em>01</em>会社概要</a>
-    <a href="index.html#business"><em>02</em>事業紹介</a>
-    <a href="office.html"><em>03</em>拠点</a>
-    <a href="news.html"><em>04</em>お知らせ</a>
-    <a href="recruit.html"><em>05</em>採用情報</a>
-    <a href="links.html"><em>06</em>関連リンク</a>
-    <a href="index.html#contact"><em>07</em>お問い合わせ</a>
+    <a href="#about"><em>01</em>会社を知る</a>
+    <a href="#want"><em>02</em>求める人</a>
+    <a href="#voice"><em>03</em>働く人の声</a>
+    <a href="#charm"><em>04</em>この会社の魅力</a>
+    <a href="workstyle.html"><em>05</em>働く環境</a>
+    <a href="#entry"><em>06</em>募集要項</a>
+    <a href="index.html" target="_blank" rel="noopener"><em>07</em>コーポレートサイトへ</a>
   </nav>
-  <p class="mm-foot">FOREST CO., LTD. — YAMAGA, KUMAMOTO</p>
+  <p class="mm-foot">FOREST CO., LTD. — RECRUIT</p>
 </div>
 
 <main id="top">
@@ -120,7 +122,7 @@
   </section>
 
   <!-- ============ 求める人物像 ============ -->
-  <section class="rc-want section">
+  <section class="rc-want section" id="want">
     <div class="container">
       <div class="s-head s-head--center" data-reveal>
         <p class="s-eyebrow"><span class="dot"></span>WE WANT YOU</p>
@@ -196,7 +198,7 @@
   </section>
 
   <!-- ============ 魅力 ============ -->
-  <section class="rc-charm section">
+  <section class="rc-charm section" id="charm">
     <div class="container">
       <div class="s-head" data-reveal>
         <p class="s-eyebrow"><span class="dot"></span>CHARM</p>
@@ -290,20 +292,18 @@
 <footer class="site-footer">
   <div class="container">
     <div class="foot-top">
-      <a class="brand brand--footer" href="index.html">
-        <img class="brand-logo" src="media/logo-white.png" width="1220" height="295" alt="株式会社フォレスト">
+      <a class="brand brand--footer rc-brand" href="recruit.html" aria-label="株式会社フォレスト 採用サイト">
+        <img class="brand-logo" src="media/logo-white.png" width="1220" height="295" alt="">
+        <span class="rc-brand-tag">採用サイト</span>
       </a>
       <nav class="foot-nav" aria-label="フッターナビゲーション">
-        <a href="company.html">会社概要</a>
-        <a href="sustainability.html">安全と環境</a>
-        <a href="index.html#business">事業紹介</a>
-        <a href="index.html#history">沿革</a>
-        <a href="office.html">拠点</a>
-        <a href="news.html">お知らせ</a>
-        <a href="recruit.html">採用情報</a>
+        <a href="#about">会社を知る</a>
+        <a href="#want">求める人</a>
+        <a href="#voice">働く人の声</a>
+        <a href="#charm">この会社の魅力</a>
         <a href="workstyle.html">働く環境</a>
-        <a href="links.html">関連リンク</a>
-        <a href="index.html#contact">お問い合わせ</a>
+        <a href="#entry">募集要項</a>
+        <a class="rc-foot-corp" href="index.html" target="_blank" rel="noopener">コーポレートサイトへ</a>
       </nav>
       <div class="foot-sns-wrap">
         <p class="foot-sns-label">公式SNS</p>
