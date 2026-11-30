@@ -477,3 +477,49 @@
   );
 })();
 
+
+/* ---------- お問い合わせフォーム（トップの CONTACT 欄だけで動く） ---------- */
+// 送信は /api/contact（api/contact.mjs）へ。画面の文字は HTML 側に日本語・英語で書いてあり、
+// ここでは表示・非表示を切り替えるだけ（ブラウザの自動翻訳が文字を書き換えても壊れないように）
+(() => {
+  "use strict";
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+  const done = document.getElementById("cfDone");
+  const error = document.getElementById("cfError");
+  const button = form.querySelector(".cf-submit");
+  const idle = form.querySelector(".cf-idle");
+  const busy = form.querySelector(".cf-busy");
+
+  const setBusy = (on) => {
+    button.disabled = on;
+    button.setAttribute("aria-busy", on ? "true" : "false");
+    idle.hidden = on;
+    busy.hidden = !on;
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+    if (!form.reportValidity()) return;
+    setBusy(true);
+
+    const payload = { lang: document.documentElement.lang === "en" ? "en" : "ja" };
+    new FormData(form).forEach((v, k) => { if (typeof v === "string") payload[k] = v; });
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch (_) {
+      error.hidden = false;
+      setBusy(false);
+    }
+  });
+})();

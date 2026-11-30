@@ -383,6 +383,48 @@
         </div>
       </div>
     </div>
+    <div class="container cf-wrap" data-reveal>
+      <form class="cf" id="contactForm" action="#" method="post">
+        <h3 class="cf-title">Send us a message</h3>
+        <p class="cf-note">Fields marked <span class="cf-req">*</span> are required. We will review your message and get back to you.</p>
+        <div class="cf-grid">
+          <div class="cf-field">
+            <label for="cf-name">Name<span class="cf-req" aria-hidden="true">*</span></label>
+            <input id="cf-name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Taro Yamada">
+          </div>
+          <div class="cf-field">
+            <label for="cf-company">Company / Organization</label>
+            <input id="cf-company" name="company" type="text" maxlength="200" autocomplete="organization" placeholder="Company name">
+          </div>
+          <div class="cf-field">
+            <label for="cf-email">Email<span class="cf-req" aria-hidden="true">*</span></label>
+            <input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="example@company.co.jp">
+          </div>
+          <div class="cf-field">
+            <label for="cf-tel">Phone</label>
+            <input id="cf-tel" name="tel" type="tel" maxlength="50" autocomplete="tel" placeholder="0968-00-0000">
+          </div>
+          <div class="cf-field cf-full">
+            <label for="cf-message">Message<span class="cf-req" aria-hidden="true">*</span></label>
+            <textarea id="cf-message" name="message" required maxlength="5000" rows="6" placeholder="Please tell us how we can help."></textarea>
+          </div>
+          <div class="cf-hp" aria-hidden="true">
+            <label for="cf-website">website</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+        </div>
+        <div class="cf-consent">
+          <input id="cf-privacy" name="privacyConsent" type="checkbox" required value="Agreed">
+          <label for="cf-privacy">I agree to the <a href="https://www.forest-kk.co.jp/privacy/" target="_blank" rel="noopener">Privacy Policy</a> (Japanese)<span class="cf-req" aria-hidden="true">*</span></label>
+        </div>
+        <p class="cf-error" id="cfError" role="alert" hidden>Sorry, your message could not be sent. Please call us at <a href="tel:+81-968-32-3101">+81-968-32-3101</a> or email <a href="mailto:info@forest-kk.co.jp">info@forest-kk.co.jp</a>.</p>
+        <button class="btn btn-fill cf-submit" type="submit"><span class="cf-idle">Send</span><span class="cf-busy" hidden>Sending…</span></button>
+      </form>
+      <div class="cf-done" id="cfDone" role="status" tabindex="-1" hidden>
+        <p class="cf-done-title">Thank you. Your message has been sent.</p>
+        <p>We will review it and get back to you shortly.</p>
+      </div>
+    </div>
   </section>
 
 </main>
