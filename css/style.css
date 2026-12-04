@@ -1135,3 +1135,26 @@ html[lang="en"] main { overflow-wrap: break-word; }
 @media (max-width: 960px) {
   .ct-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- 事業カードの高さ合わせ ----------
+   並んだカードで行（写真・アイコン・英字・事業部名・説明・タグ・ボタン）の高さを共有し、
+   文章の行数が違っても、タグやボタンが横一列にそろうようにする */
+@supports (grid-template-rows: subgrid) {
+  .biz-track {
+    --card-w: clamp(320px, 27vw, 396px);
+    display: grid; grid-auto-flow: column; grid-auto-columns: max-content;
+    grid-template-rows: repeat(6, auto) 1fr; row-gap: 0;
+    min-height: calc(var(--card-w) * 1.5);
+  }
+  .biz-intro, .biz-outro { grid-row: 1 / -1; align-self: center; }
+  .biz-card { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; aspect-ratio: auto; }
+  .bc-tags { align-content: start; align-items: start; }
+  .bc-more { align-self: end; }
+  .bc-media ~ .bc-en { margin-top: var(--s-8); }
+  /* 英語の長い事業部名も1行に収める */
+  html[lang="en"] .biz-card h3 { font-size: clamp(17px, 1.45vw, 21px); letter-spacing: -.01em; }
+  @media (max-width: 900px) {
+    .biz-track { --card-w: min(78vw, 352px); }
+    .biz-card { aspect-ratio: auto; }
+  }
+}
