@@ -296,3 +296,19 @@
 @media (prefers-reduced-motion: reduce) {
   .wd-hero-media img { animation: none; }
 }
+
+/* ---------- 工程・事業の並びの高さ合わせ ----------
+   見出しや説明の行数が違っても、下の「素材・加工・完成」などが横一列にそろうようにする */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 901px) {
+    .wd-st { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+    .wd-st-body { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .wd-out { justify-self: start; align-self: start; }
+
+    .wd-chain { row-gap: 0; }
+    .wd-ch { display: grid; grid-row: span 4; grid-template-rows: subgrid; container-type: normal; }
+    .wd-ch-body { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    /* 矢印は写真の行の真ん中に置く */
+    .wd-ch:not(:last-child)::after { grid-row: 1 / 2; top: calc(50% - 13px); }
+  }
+}

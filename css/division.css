@@ -137,13 +137,15 @@ main ol { list-style: none; }
 .dv-related { background: var(--surface); }
 .dv-related-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-12); }
 .dv-related-list > li > a, .dv-related-list > li > span {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--s-8);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-8); height: 100%;
   padding: var(--s-16) var(--s-20); border-radius: var(--r-card);
   background: var(--canvas); color: var(--text);
   font-size: 14px; font-weight: 600;
   transition: background .3s, color .3s;
 }
 .dv-related-list li span span { display: block; min-width: 0; }
+/* 名前が2行になる事業部が混ざっても、文字の始まりをそろえる */
+.dv-related-list > li > * > span:first-child { align-self: flex-start; }
 .dv-related-list a small, .dv-related-list span small {
   display: block; font-size: 10px; font-weight: 500; letter-spacing: .2em; color: var(--text-muted); transition: color .3s;
 }

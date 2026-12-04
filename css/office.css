@@ -78,3 +78,14 @@
   .of-grid { grid-template-columns: 1fr; }
   .of-body { padding: var(--s-16) var(--s-20) var(--s-20); }
 }
+
+/* ---------- 拠点カードの高さ合わせ ----------
+   名前が2行の拠点や電話番号のない拠点が混ざっても、住所・電話・地図ボタンが横一列にそろうようにする。
+   行の間隔は、行を共有するとカードの中まで空いてしまうので、カードの下の余白で取る */
+@supports (grid-template-rows: subgrid) {
+  .of-grid { row-gap: 0; margin-bottom: calc(var(--s-24) * -1); }
+  .of-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; margin-bottom: var(--s-24); }
+  .of-body { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  .of-tel { grid-row: 4; align-content: start; }
+  .of-links { grid-row: 5; align-self: start; margin-top: 0; }
+}
