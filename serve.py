@@ -86,3 +86,4 @@ if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
         print(f"serving {root} on http://localhost:{port} (Range 対応)", flush=True)
         httpd.serve_forever()
+
