@@ -130,6 +130,8 @@
 /* 補足つきの項目はピルではなく角丸の札にして、補足を2行目に */
 .ws-benefit li:has(small) { border-radius: 10px; }
 .ws-benefit li small { display: block; margin: 2px 0 0; }
+/* 2行の札と同じ列に並んでも、1行の札は引き伸ばさず自分の高さのまま（上端でそろえる） */
+.ws-benefit ul { align-items: flex-start; }
 @media (min-width: 901px) {
   .ws-growth .dv-split-fig { position: sticky; top: calc(var(--header-h) + var(--s-24)); }
 }
