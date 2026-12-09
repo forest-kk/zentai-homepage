@@ -282,3 +282,6 @@
 /* エントリーフォーム（ENTRY 欄の下。暗い背景の上に白いカードで置く） */
 .rc-entry-form { width: 100%; max-width: 820px; text-align: left; }
 .rc-entry-form .cf { border-color: transparent; }
+
+/* 見出しを言葉の途中で折り返さない（狭い画面で「さまざ／まな」と切れないように） */
+.rc-keep { display: inline-block; }
