@@ -169,6 +169,11 @@ for i, o in enumerate(news):
     older = news[i + 1] if i + 1 < len(news) else None
     paras = []
     for p in o["paras"]:
+        if p["tag"] == "link":  # サイト内のページへの案内（href はサイト内のファイル名だけ）
+            if not re.fullmatch(r"[a-z0-9-]+\.html", p["href"]):
+                raise SystemExit(f"記事 {o['id']} の link の href がサイト内のページ名ではありません: {p['href']}")
+            paras.append(f'        <p><a class="btn btn-fill" href="{e(p["href"])}">{e(p["text"])}</a></p>')
+            continue
         tag = "h2" if p["tag"] in ("h2", "h3", "h4") else "p"
         paras.append(f"        <{tag}>{linkify(p['text'])}</{tag}>")
     gallery = ""
