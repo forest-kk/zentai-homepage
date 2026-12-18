@@ -1,0 +1,98 @@
+/* ============================================================
+   FOREST — ピタフォーム（防振パレット・防振梱包材）のページ
+   style.css / company.css / wood.css / division.css の後に読む。
+   技術資料の書き方（章番号・表・試験条件・出典・限界）にそろえる。
+   ============================================================ */
+
+/* ---------- ヒーローの下の要約（最初に答えを書く） ---------- */
+.pf-summary {
+  margin-top: var(--s-32); padding: var(--s-20) var(--s-24);
+  border-left: 3px solid var(--action); background: var(--surface);
+  border-radius: 0 var(--r-card) var(--r-card) 0;
+}
+.pf-summary p { font-size: 14.5px; line-height: 1.95; color: var(--text); }
+.pf-summary strong { font-weight: 700; }
+.pf-hero-cta { margin-top: var(--s-24); display: flex; flex-wrap: wrap; gap: var(--s-12); }
+
+/* ---------- 章見出し ---------- */
+.pf-chap { font-family: var(--font-mark); font-weight: 700; font-size: 13px; letter-spacing: .14em; color: var(--action-deep); }
+.pf-h3 { margin-top: var(--s-40); font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: .02em; }
+.pf-h3:first-child { margin-top: 0; }
+.pf-text { margin-top: var(--s-12); font-size: 15px; line-height: 2; color: var(--text-muted); max-width: 46em; }
+.pf-text strong { color: var(--text); font-weight: 600; }
+
+/* ---------- 表 ---------- */
+.pf-table-wrap { margin-top: var(--s-16); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pf-table {
+  width: 100%; min-width: 640px; border-collapse: collapse;
+  font-size: 14px; line-height: 1.7; color: var(--text); background: var(--canvas);
+}
+.pf-table caption {
+  caption-side: top; text-align: left; padding-bottom: var(--s-8);
+  font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: .04em;
+}
+.pf-table th, .pf-table td { padding: 12px 14px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
+.pf-table thead th { font-size: 12.5px; font-weight: 600; color: var(--text-muted); background: var(--surface); border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.pf-table tbody th { font-weight: 600; }
+.pf-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-table .good { color: var(--action-deep); font-weight: 700; }
+.pf-table--narrow { min-width: 0; max-width: 640px; }
+.pf-src { margin-top: var(--s-8); font-size: 12.5px; line-height: 1.8; color: var(--text-muted); max-width: 60em; }
+
+/* 2列の比較 */
+.pf-cols { margin-top: var(--s-16); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-24) var(--s-40); }
+
+/* ---------- 写真 ---------- */
+.pf-fig { border-radius: var(--r-card); overflow: hidden; background: var(--surface); }
+.pf-fig img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.pf-fig figcaption { padding: var(--s-8) var(--s-4) 0; font-size: 12.5px; color: var(--text-muted); background: var(--canvas); }
+.dv-sec--alt .pf-fig figcaption { background: var(--surface); }
+
+/* ---------- 注意点（限界） ---------- */
+.pf-limits { margin-top: var(--s-16); border-top: 1px solid var(--hairline); }
+.pf-limits li { display: grid; grid-template-columns: 12em 1fr; gap: var(--s-24); padding: var(--s-16) 0; border-bottom: 1px solid var(--hairline); }
+.pf-limits b { font-size: 14px; font-weight: 700; color: var(--text); }
+.pf-limits span { font-size: 14.5px; line-height: 1.9; color: var(--text-muted); }
+
+/* ---------- 進め方 ---------- */
+.pf-steps { margin-top: var(--s-16); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--text); }
+.pf-steps li { padding: var(--s-16) var(--s-16) var(--s-20) 0; border-right: 1px solid var(--hairline); }
+.pf-steps li + li { padding-left: var(--s-16); }
+.pf-steps li:last-child { border-right: 0; }
+.pf-steps em { display: block; font-style: normal; font-family: var(--font-mark); font-weight: 700; font-size: 12px; letter-spacing: .12em; color: var(--action-deep); }
+.pf-steps b { display: block; margin-top: var(--s-4); font-size: 15px; font-weight: 700; color: var(--text); }
+.pf-steps span { display: block; margin-top: var(--s-8); font-size: 13.5px; line-height: 1.8; color: var(--text-muted); }
+
+/* ---------- よくある質問 ---------- */
+.pf-faq { margin-top: var(--s-16); border-top: 1px solid var(--hairline); max-width: 56em; }
+.pf-faq details { border-bottom: 1px solid var(--hairline); }
+.pf-faq summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: var(--s-20) var(--s-40) var(--s-20) 0; font-size: 15.5px; font-weight: 600; color: var(--text); line-height: 1.7;
+}
+.pf-faq summary::-webkit-details-marker { display: none; }
+.pf-faq summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; margin-top: -7px;
+  border-right: 2px solid var(--action-deep); border-bottom: 2px solid var(--action-deep); transform: rotate(45deg); transition: transform .3s var(--ease);
+}
+.pf-faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.pf-faq details > div { padding: 0 0 var(--s-20); font-size: 14.5px; line-height: 2; color: var(--text-muted); }
+
+/* ---------- 相談フォーム ---------- */
+.pf-contact-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(var(--s-32), 4vw, var(--s-56)); align-items: start; }
+.pf-contact-grid .cf-wrap { margin-top: 0; }
+.pf-aside { display: flex; flex-direction: column; gap: var(--s-16); }
+.pf-aside h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+.pf-aside ul { display: grid; gap: var(--s-8); }
+.pf-aside li { position: relative; padding-left: 1.1em; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+.pf-aside li::before { content: ""; position: absolute; left: 0; top: .75em; width: 6px; height: 6px; border-radius: 50%; background: var(--action); }
+
+@media (max-width: 900px) {
+  .pf-cols, .pf-contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .pf-steps { grid-template-columns: 1fr; border-top-width: 1px; }
+  .pf-steps li, .pf-steps li + li { padding: var(--s-16) 0; border-right: 0; border-bottom: 1px solid var(--hairline); }
+  .pf-limits li { grid-template-columns: 1fr; gap: var(--s-4); }
+}
+
+/* 章見出しのすぐ後の説明文は、見出しに寄せる（division.css の .dv-sec-lead と同じ詰め方） */
+.s-head + .pf-text { margin-top: calc(var(--s-40) * -1); margin-bottom: 0; }

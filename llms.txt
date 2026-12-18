@@ -1,0 +1,20 @@
+# 株式会社フォレスト
+
+> 熊本県山鹿市の会社。1950年創業の製材業から始まり、木材（パレット・木箱）、物流・包装、運送、タイヤ販売、織布、ホテル、不動産、太陽光発電の事業を行う。精密機器・半導体製造装置向けの防振パレット・防振梱包材「ピタフォーム」を設計・製作している。
+
+## 防振パレット・防振梱包材（ピタフォーム）
+
+- [防振パレット・防振梱包材 ピタフォーム](https://www.forest-kk.co.jp/pitaform.html): 輸送振動を抑える防振材ピタフォーム15S（株式会社第一化学製、スチレン系エラストマーの架橋発泡体）を、パレット・厘木・スキッドに組み込んで1枚から製作。試験データ（トラック輸送で木製パレット比56〜79%低減、鉄道で39%低減、航空で衝撃約70%低減）、試験条件、共振点（5〜8Hz）などの注意点、進め方、よくある質問、技術資料の請求フォーム。
+
+## 会社と事業
+
+- [会社概要](https://www.forest-kk.co.jp/company.html): 代表挨拶、企業理念、会社概要、沿革
+- [物流・包装事業部](https://www.forest-kk.co.jp/logistics.html): 保管・梱包・輸送、倉庫一覧、取扱品目
+- [木材事業部](https://www.forest-kk.co.jp/wood.html): 製材、木製パレット・木箱の製作
+- [運送事業部](https://www.forest-kk.co.jp/transport.html): 子会社カリクによる運送
+- [拠点](https://www.forest-kk.co.jp/office.html): 本社・工場・倉庫の所在地
+- [お問い合わせ](https://www.forest-kk.co.jp/contact.html): 電話 0968-32-3101、フォーム
+
+## English
+
+- [FOREST Co., Ltd. (English)](https://www.forest-kk.co.jp/en/index.html)

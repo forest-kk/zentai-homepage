@@ -50,6 +50,23 @@ const FORMS = {
     },
     subject: (b) => `【採用サイト】エントリー（${b.workstyle.trim()}）`,
   },
+  // ピタフォームのページ（pitaform.html）の技術資料請求・相談
+  pitaform: {
+    labels: {
+      request: "ご相談の内容",
+      company: "会社名",
+      name: "お名前",
+      email: "メールアドレス",
+      tel: "電話番号",
+      message: "荷物と輸送の条件・ご質問",
+      privacyConsent: "個人情報の取り扱いへの同意",
+    },
+    required: ["request", "company", "name", "email", "privacyConsent"],
+    choices: {
+      request: ["技術資料がほしい", "試作・試験の相談", "見積もりの相談", "その他の質問"],
+    },
+    subject: (b) => `【ホームページ】ピタフォーム（${b.request.trim()}）`,
+  },
 };
 
 // 入力サイズの上限（フォーム以外から大量・巨大なデータを送られて、メール送信枠や受信箱を使い切られないようにする）
@@ -57,7 +74,7 @@ const MAX_BODY_BYTES = 64_000;
 const MAX_BODY_CHARS = 20_000;
 const MAX_LENGTH = {
   name: 100, kana: 100, company: 200, email: 254, tel: 50, message: 5000,
-  workstyle: 50, division: 50, privacyConsent: 100, lang: 10,
+  workstyle: 50, division: 50, request: 50, privacyConsent: 100, lang: 10,
 };
 const MAX_TOKEN_LENGTH = 2048;
 
