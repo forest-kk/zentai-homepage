@@ -63,7 +63,7 @@
 | ピタパレット | Pita Pallet（logistics.html の製品名表記は PITA PALET） |
 | ピタ厘木 | Pita Ringi（説明するときは dunnage） |
 | ピタスキッド／ピタパッド | Pita Skid / Pita Pad |
-| 株式会社第一化学 | Daiichi Kagaku Co., Ltd.（英語の正式な社名は未確認） |
+| 株式会社第一化学 | Daiichi Kagaku Co., Ltd.（初出と商標の注記は「Daiichi Kagaku Co., Ltd. (TRANCEFOAM.inc.)」。同社サイトの英語表記は著作権表示の TRANCEFOAM.inc. だけ。正式な英語社名は未確認） |
 | 桁／厘木／通い箱 | stringers / dunnage / returnable crate |
 | エアサス車／板バネ車 | air-suspension truck / leaf-spring truck |
 | 加速度実効値 | RMS acceleration |
