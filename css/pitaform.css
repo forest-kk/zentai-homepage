@@ -272,3 +272,13 @@
   .pf-mech-name { grid-column: 1 / -1; }
   .pf-mech figcaption { font-size: 11.5px; }
 }
+
+/* 英語版：ラベルが長いので幅を広げる */
+html[lang="en"] .pf-bar { grid-template-columns: 9.5em 1fr 8.5em; }
+html[lang="en"] .pf-mech-head, html[lang="en"] .pf-mech-row { grid-template-columns: 7em repeat(3, minmax(0, 1fr)); }
+html[lang="en"] .pf-limits li { grid-template-columns: 13em 1fr; }
+@media (max-width: 900px) {
+  html[lang="en"] .pf-bar { grid-template-columns: 8.5em 1fr; }
+  html[lang="en"] .pf-mech-head, html[lang="en"] .pf-mech-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[lang="en"] .pf-limits li { grid-template-columns: 1fr; }
+}

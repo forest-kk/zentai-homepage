@@ -55,3 +55,19 @@
 - 形式: `番地 町名, 市区, 県 郵便番号`（例: `9-26 Suidocho, Chuo-ku, Kumamoto-shi, Kumamoto 860-0844`）
 - 地名の読みは推測しない。郵便番号で日本郵便の読み（カナ）を調べてローマ字にする（長音は省く: Ohashidori）
 - 使用済みの表記: Kahokumachi Iwano / Kahokumachi Shicho / Sugi / Ohashidori（山鹿市）、Himekatamachi（鳥栖市）、Kamitsumachi（久留米市）、Kubaru、Sakae（合志市）、Yamaguma, Tachiarai-machi, Mii-gun、Higashihie, Hakata-ku, Fukuoka-shi
+
+## ピタフォーム（pitaform.html）
+| 日本語 | 英語 |
+|---|---|
+| ピタフォーム／ピタフォーム15S | Pitaform / Pitaform 15S |
+| ピタパレット | Pita Pallet（logistics.html の製品名表記は PITA PALET） |
+| ピタ厘木 | Pita Ringi（説明するときは dunnage） |
+| ピタスキッド／ピタパッド | Pita Skid / Pita Pad |
+| 株式会社第一化学 | Daiichi Kagaku Co., Ltd.（英語の正式な社名は未確認） |
+| 桁／厘木／通い箱 | stringers / dunnage / returnable crate |
+| エアサス車／板バネ車 | air-suspension truck / leaf-spring truck |
+| 加速度実効値 | RMS acceleration |
+| へたり | permanent set |
+| 保証値ではありません | not guaranteed values |
+
+- 電話番号は +81-968-32-3101 の形で書く。フォームの選択肢を変えるときは `api/contact.mjs` の choices（日本語・英語の両方）も直す

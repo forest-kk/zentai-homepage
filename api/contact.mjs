@@ -60,12 +60,17 @@ const FORMS = {
       tel: "電話番号",
       message: "荷物と輸送の条件・ご質問",
       privacyConsent: "個人情報の取り扱いへの同意",
+      lang: "送信元のページ",
     },
     required: ["request", "company", "name", "email", "privacyConsent"],
     choices: {
-      request: ["技術資料がほしい", "試作・試験の相談", "見積もりの相談", "その他の質問"],
+      request: [
+        "技術資料がほしい", "試作・試験の相談", "見積もりの相談", "その他の質問",
+        // 英語版（en/pitaform.html）の選択肢
+        "Request technical documents", "Prototype / test consultation", "Request a quote", "Other question",
+      ],
     },
-    subject: (b) => `【ホームページ】ピタフォーム（${b.request.trim()}）`,
+    subject: (b) => `【ホームページ】ピタフォーム（${b.lang === "en" ? "英語版から：" : ""}${b.request.trim()}）`,
   },
 };
 
