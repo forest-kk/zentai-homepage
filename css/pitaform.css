@@ -282,3 +282,10 @@ html[lang="en"] .pf-limits li { grid-template-columns: 13em 1fr; }
   html[lang="en"] .pf-mech-head, html[lang="en"] .pf-mech-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   html[lang="en"] .pf-limits li { grid-template-columns: 1fr; }
 }
+
+/* 試験結果の3つ並び */
+.pf-cases--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-32); margin-top: var(--s-32); }
+.pf-cases--3 b { font-size: clamp(19px, 1.9vw, 24px); }
+@media (max-width: 900px) { .pf-cases--3 { grid-template-columns: minmax(0, 1fr); } }
+.pf-cases--3 + .pf-src { margin-top: var(--s-24); }
+#data .pf-table th[scope="row"] { min-width: 11em; }

@@ -4,7 +4,7 @@
 
 ## 防振パレット・防振梱包材（ピタフォーム）
 
-- [防振パレット・防振梱包材 ピタフォーム](https://www.forest-kk.co.jp/pitaform.html): 輸送振動を抑える防振材ピタフォーム15S（株式会社第一化学製、スチレン系エラストマーの架橋発泡体）を、パレット・厘木・スキッドに組み込んで1枚から製作。試験データ（トラック輸送で木製パレット比56〜79%低減、鉄道で39%低減、航空で衝撃約70%低減）、試験条件、共振点（5〜8Hz）などの注意点、進め方、よくある質問、技術資料の請求フォーム。
+- [防振パレット・防振梱包材 ピタフォーム](https://www.forest-kk.co.jp/pitaform.html): 輸送振動を抑える防振材ピタフォーム15S（株式会社第一化学製、スチレン系エラストマーの架橋発泡体）を、パレット・厘木・スキッドに組み込んで1枚から製作。試験データ（トラック輸送の振動試験で10Hz以上に高い防振効果、鉄道輸送でピタ厘木は木製厘木の約半分まで振動が減衰、航空輸送で衝撃の最大値が13G弱から4G弱）、試験条件、共振点（5〜8Hz）などの注意点、進め方、よくある質問、技術資料の請求フォーム。
 
 ## 会社と事業
 
@@ -18,4 +18,4 @@
 ## English
 
 - [FOREST Co., Ltd. (English)](https://www.forest-kk.co.jp/en/index.html)
-- [Pitaform anti-vibration pallets and packaging (English)](https://www.forest-kk.co.jp/en/pitaform.html): Pallets, dunnage and skids with Pitaform 15S (a cross-linked styrenic elastomer foam made by Daiichi Kagaku Co., Ltd.) for precision and semiconductor equipment transport. Built to the load, from a single unit, in Kumamoto, Japan. Test data (truck: 56–79% lower than a wooden pallet; rail: 39% lower; air: about 70% lower shock; test values, not guaranteed), test conditions, limits such as resonance at 5–8 Hz, process, FAQ, and an inquiry form in English.
+- [Pitaform anti-vibration pallets and packaging (English)](https://www.forest-kk.co.jp/en/pitaform.html): Pallets, dunnage and skids with Pitaform 15S (a cross-linked styrenic elastomer foam made by Daiichi Kagaku Co., Ltd.) for precision and semiconductor equipment transport. Built to the load, from a single unit, in Kumamoto, Japan. Test data (truck vibration tests: very high vibration control at 10 Hz and above; rail: vibration about half that of wooden dunnage; air: peak shock just under 13 G outside the crate vs. just under 4 G on the Pita Skid; test results, not guaranteed), test conditions, limits such as resonance at 5–8 Hz, process, FAQ, and an inquiry form in English.
