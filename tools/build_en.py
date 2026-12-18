@@ -23,10 +23,10 @@ EN = ROOT / "en"
 EN_PAGES = [
     "index.html", "company.html", "sustainability.html", "office.html", "links.html",
     "wood.html", "logistics.html", "transport.html", "tire.html", "weaving.html",
-    "hotel.html", "realestate.html", "solar.html", "contact.html",
+    "hotel.html", "realestate.html", "solar.html", "contact.html", "pitaform.html",
 ]
 # 日本語だけのページ（英語版から ../ で日本語版へ飛ばす）
-JA_ONLY = ["recruit.html", "workstyle.html", "news.html", "pitaform.html"]
+JA_ONLY = ["recruit.html", "workstyle.html", "news.html"]
 
 # ナビの現在地（英語版）
 ACTIVE = {
@@ -34,7 +34,7 @@ ACTIVE = {
     "sustainability.html": "sustainability.html",
     **{p: "index.html#business" for p in [
         "wood.html", "logistics.html", "transport.html", "tire.html", "weaving.html",
-        "hotel.html", "realestate.html", "solar.html"]},
+        "hotel.html", "realestate.html", "solar.html", "pitaform.html"]},
 }
 
 EXT = ' target="_blank" rel="noopener"'
