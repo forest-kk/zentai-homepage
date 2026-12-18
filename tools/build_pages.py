@@ -24,6 +24,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT = 25 * 1024 * 1024  # Cloudflare Pages の1ファイルの上限
 ALWAYS_SKIP = {'vercel.json', '.vercelignore', '.gitignore', '.gitattributes'}
+# api/ は Vercel の関数。Cloudflare では静的ファイルとして見えてしまうので出さない（Cloudflare 用の関数は functions/ に置く）
+SKIP_DIRS = {'api'}
 
 
 def ignore_patterns():
@@ -89,7 +91,7 @@ def main():
     if os.path.exists(out) and os.listdir(out):
         sys.exit(f'出力先が空ではありません：{out}（中身を確かめて、別の場所を指定してください）')
     pats = ignore_patterns()
-    files = [p for p in tracked_files() if p not in ALWAYS_SKIP and not p.startswith('dist/') and not ignored(p, pats)]
+    files = [p for p in tracked_files() if p not in ALWAYS_SKIP and p.split('/')[0] not in SKIP_DIRS and not p.startswith('dist/') and not ignored(p, pats)]
     too_big = [(p, os.path.getsize(os.path.join(ROOT, p))) for p in files if os.path.getsize(os.path.join(ROOT, p)) > LIMIT]
     if too_big:
         sys.exit('25MiB を超えるファイルは Cloudflare Pages に載りません：' + '、'.join(f'{p}（{s / 1048576:.1f}MiB）' for p, s in too_big))
