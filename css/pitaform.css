@@ -1,0 +1,274 @@
+/* ============================================================
+   FOREST — ピタフォーム（防振パレット・防振梱包材）のページ
+   style.css / company.css / wood.css / division.css の後に読む。
+   技術資料の書き方（章番号・表・試験条件・出典・限界）にそろえる。
+   ============================================================ */
+
+/* ---------- 全面写真のトップ ---------- */
+.pf-hero {
+  position: relative; min-height: 88svh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; background: var(--canvas);
+}
+.pf-hero-media { position: absolute; inset: 0; z-index: 0; }
+.pf-hero-media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 70% 88%;
+  display: block; animation: pfZoom 18s ease-out forwards;
+}
+@keyframes pfZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.pf-hero-veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(100deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.9) 26%, rgba(255,255,255,.55) 46%, rgba(255,255,255,0) 66%),
+    linear-gradient(to bottom, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 18%);
+}
+.pf-hero-inner {
+  position: relative; z-index: 2; width: min(var(--page), 92vw); margin-inline: auto;
+  padding: calc(var(--header-h) + var(--s-40)) 0 var(--s-40);
+}
+.pf-hero-inner .s-eyebrow { margin-top: var(--s-16); }
+.pf-hero-title {
+  margin-top: var(--s-20); font-family: var(--font-min); font-weight: 700;
+  font-size: clamp(38px, 6.2vw, 84px); line-height: 1.25; letter-spacing: -.03em; color: var(--text);
+}
+.pf-hero-title .ht-line { display: block; }
+.pf-hero-lead { margin-top: var(--s-24); max-width: 40em; font-size: 16px; line-height: 1.95; color: var(--text); }
+.pf-hero-cta { margin-top: var(--s-32); display: flex; flex-wrap: wrap; gap: var(--s-12); }
+.pf-hero-cta .btn-ghost { background: rgba(255,255,255,.75); }
+
+/* トップ下の数字（試験条件つき） */
+.pf-hero-stats {
+  position: relative; z-index: 2; width: min(var(--page), 92vw); margin: calc(var(--s-40) * -1) auto 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--canvas); box-shadow: 0 18px 48px rgba(20, 40, 30, .10);
+  border-radius: var(--r-card); border-top: 3px solid var(--action);
+}
+.pf-hero-stats li { padding: var(--s-20) var(--s-24); border-right: 1px solid var(--hairline); }
+.pf-hero-stats li:last-child { border-right: 0; }
+.pf-hero-stats b {
+  display: block; font-family: var(--font-mark); font-weight: 700; color: var(--action-deep);
+  font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.pf-hero-stats b i { font-style: normal; font-size: .5em; margin-left: 2px; letter-spacing: 0; }
+.pf-hero-stats span { display: block; margin-top: var(--s-8); font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.6; }
+.pf-hero-stats small { display: block; font-size: 11.5px; font-weight: 400; color: var(--text-muted); }
+.pf-hero-note { margin-top: var(--s-12); font-size: 12px; color: var(--text-muted); }
+.pf-hero-note a { color: var(--action-deep); border-bottom: 1px solid currentColor; }
+
+/* ---------- 要点 ---------- */
+.pf-intro { background: var(--canvas); }
+.pf-intro-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(var(--s-32), 5vw, var(--s-72)); align-items: start; }
+.pf-intro-lead { font-family: var(--font-min); font-weight: 700; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.5; letter-spacing: -.02em; color: var(--text); }
+.pf-intro .pf-text:first-child { margin-top: 0; }
+
+/* ---------- 構造の図解 ---------- */
+.pf-anatomy { background: var(--surface); }
+.pf-anatomy-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(var(--s-32), 4vw, var(--s-56)); align-items: center; }
+.pf-anatomy-fig { position: relative; border-radius: var(--r-card); overflow: hidden; }
+.pf-anatomy-fig img { width: 100%; height: auto; display: block; }
+.pf-pin {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--canvas); color: var(--text); font-family: var(--font-mark); font-weight: 700; font-size: 15px;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.45), 0 6px 18px rgba(0,0,0,.18);
+}
+.pf-pin--accent { background: var(--action); color: var(--text-onaccent); }
+.pf-anatomy-list { border-top: 1px solid var(--hairline); }
+.pf-anatomy-list li { display: grid; grid-template-columns: 34px 1fr; column-gap: var(--s-16); padding: var(--s-20) 0; border-bottom: 1px solid var(--hairline); }
+.pf-anatomy-list em {
+  grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-style: normal; font-family: var(--font-mark); font-weight: 700; font-size: 15px; background: var(--canvas); color: var(--text); border: 1px solid var(--rule);
+}
+.pf-anatomy-list .is-accent em { background: var(--action); color: var(--text-onaccent); border-color: var(--action); }
+.pf-anatomy-list b { font-size: 16px; font-weight: 700; color: var(--text); }
+.pf-anatomy-list span { margin-top: var(--s-4); font-size: 14px; line-height: 1.85; color: var(--text-muted); }
+
+/* ---------- 写真ギャラリー ---------- */
+.pf-gallery { margin-top: var(--s-40); display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: var(--s-12); }
+.pf-gallery figure { position: relative; border-radius: var(--r-card); overflow: hidden; background: var(--surface); }
+.pf-gallery .pf-g-main { grid-row: span 2; }
+.pf-gallery img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.pf-gallery figure:hover img { transform: scale(1.04); }
+.pf-gallery figcaption {
+  position: absolute; left: var(--s-12); bottom: var(--s-12); padding: 4px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.92); font-size: 12px; font-weight: 600; color: var(--text);
+}
+.pf-onestop { margin-top: var(--s-40); max-width: 52em; }
+
+/* ---------- 途中の呼びかけ ---------- */
+.pf-band { background: var(--canvas); padding: clamp(var(--s-56), 7vw, var(--s-112)) 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.pf-band-inner { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: var(--s-40); align-items: center; }
+.pf-band-title { font-family: var(--font-min); font-weight: 700; font-size: clamp(24px, 3vw, 38px); letter-spacing: -.02em; color: var(--text); }
+.pf-band-text { margin-top: var(--s-8); font-size: 15px; color: var(--text-muted); }
+.pf-band .btn { grid-column: 2; grid-row: 1 / span 2; }
+
+/* ---------- 章見出し ---------- */
+.pf-chap { font-family: var(--font-mark); font-weight: 700; font-size: 13px; letter-spacing: .14em; color: var(--action-deep); }
+.pf-h3 { margin-top: var(--s-40); font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: .02em; }
+.pf-h3:first-child { margin-top: 0; }
+.pf-text { margin-top: var(--s-12); font-size: 15px; line-height: 2; color: var(--text-muted); max-width: 46em; }
+.pf-text strong { color: var(--text); font-weight: 600; }
+
+/* ---------- 表 ---------- */
+.pf-table-wrap { margin-top: var(--s-16); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pf-table {
+  width: 100%; min-width: 640px; border-collapse: collapse;
+  font-size: 14px; line-height: 1.7; color: var(--text); background: var(--canvas);
+}
+.pf-table caption {
+  caption-side: top; text-align: left; padding-bottom: var(--s-8);
+  font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: .04em;
+}
+.pf-table th, .pf-table td { padding: 12px 14px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
+.pf-table thead th { font-size: 12.5px; font-weight: 600; color: var(--text-muted); background: var(--surface); border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.pf-table tbody th { font-weight: 600; }
+.pf-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-table .good { color: var(--action-deep); font-weight: 700; }
+.pf-table--narrow { min-width: 0; max-width: 640px; }
+.pf-src { margin-top: var(--s-8); font-size: 12.5px; line-height: 1.8; color: var(--text-muted); max-width: 60em; }
+
+/* 2列の比較 */
+.pf-cols { margin-top: var(--s-16); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-24) var(--s-40); }
+
+/* ---------- 写真 ---------- */
+.pf-fig { border-radius: var(--r-card); overflow: hidden; background: var(--surface); }
+.pf-fig img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.pf-fig figcaption { padding: var(--s-8) var(--s-4) 0; font-size: 12.5px; color: var(--text-muted); background: var(--canvas); }
+.dv-sec--alt .pf-fig figcaption { background: var(--surface); }
+
+/* ---------- 注意点（限界） ---------- */
+.pf-limits { margin-top: var(--s-16); border-top: 1px solid var(--hairline); }
+.pf-limits li { display: grid; grid-template-columns: 12em 1fr; gap: var(--s-24); padding: var(--s-16) 0; border-bottom: 1px solid var(--hairline); }
+.pf-limits b { font-size: 14px; font-weight: 700; color: var(--text); }
+.pf-limits span { font-size: 14.5px; line-height: 1.9; color: var(--text-muted); }
+
+/* ---------- 進め方 ---------- */
+.pf-steps { margin-top: var(--s-16); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--text); }
+.pf-steps li { padding: var(--s-16) var(--s-16) var(--s-20) 0; border-right: 1px solid var(--hairline); }
+.pf-steps li + li { padding-left: var(--s-16); }
+.pf-steps li:last-child { border-right: 0; }
+.pf-steps em { display: block; font-style: normal; font-family: var(--font-mark); font-weight: 700; font-size: 12px; letter-spacing: .12em; color: var(--action-deep); }
+.pf-steps b { display: block; margin-top: var(--s-4); font-size: 15px; font-weight: 700; color: var(--text); }
+.pf-steps span { display: block; margin-top: var(--s-8); font-size: 13.5px; line-height: 1.8; color: var(--text-muted); }
+
+/* ---------- よくある質問 ---------- */
+.pf-faq { margin-top: var(--s-16); border-top: 1px solid var(--hairline); max-width: 56em; }
+.pf-faq details { border-bottom: 1px solid var(--hairline); }
+.pf-faq summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: var(--s-20) var(--s-40) var(--s-20) 0; font-size: 15.5px; font-weight: 600; color: var(--text); line-height: 1.7;
+}
+.pf-faq summary::-webkit-details-marker { display: none; }
+.pf-faq summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; margin-top: -7px;
+  border-right: 2px solid var(--action-deep); border-bottom: 2px solid var(--action-deep); transform: rotate(45deg); transition: transform .3s var(--ease);
+}
+.pf-faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.pf-faq details > div { padding: 0 0 var(--s-20); font-size: 14.5px; line-height: 2; color: var(--text-muted); }
+
+/* ---------- 相談フォーム ---------- */
+.pf-contact-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(var(--s-32), 4vw, var(--s-56)); align-items: start; }
+.pf-contact-grid .cf-wrap { margin-top: 0; }
+.pf-aside { display: flex; flex-direction: column; gap: var(--s-16); }
+.pf-aside h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+.pf-aside ul { display: grid; gap: var(--s-8); }
+.pf-aside li { position: relative; padding-left: 1.1em; font-size: 14px; line-height: 1.8; color: var(--text-muted); }
+.pf-aside li::before { content: ""; position: absolute; left: 0; top: .75em; width: 6px; height: 6px; border-radius: 50%; background: var(--action); }
+
+@media (max-width: 900px) {
+  .pf-hero { min-height: auto; }
+  /* スマホは写真を文字の下に、切らずに出す */
+  .pf-hero-media { position: relative; order: 2; }
+  .pf-hero-media img { height: auto; aspect-ratio: 4/3; object-position: 75% 70%; }
+  .pf-hero-veil { display: none; }
+  .pf-hero-inner { padding-bottom: var(--s-32); }
+  .pf-hero-stats { margin-top: calc(var(--s-24) * -1); }
+  .pf-pin { width: 24px; height: 24px; font-size: 12px; box-shadow: 0 0 0 3px rgba(255,255,255,.45); }
+  .pf-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-hero-stats li:nth-child(2) { border-right: 0; }
+  .pf-hero-stats li:nth-child(-n+2) { border-bottom: 1px solid var(--hairline); }
+  .pf-intro-grid, .pf-anatomy-grid { grid-template-columns: minmax(0, 1fr); }
+  .pf-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-gallery .pf-g-main { grid-column: span 2; grid-row: auto; }
+  .pf-band-inner { grid-template-columns: minmax(0, 1fr); }
+  .pf-band .btn { grid-column: 1; grid-row: auto; margin-top: var(--s-20); justify-self: start; }
+  .pf-cols, .pf-contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .pf-steps { grid-template-columns: 1fr; border-top-width: 1px; }
+  .pf-steps li, .pf-steps li + li { padding: var(--s-16) 0; border-right: 0; border-bottom: 1px solid var(--hairline); }
+  .pf-limits li { grid-template-columns: 1fr; gap: var(--s-4); }
+}
+
+/* 章見出しのすぐ後の説明文は、見出しに寄せる（division.css の .dv-sec-lead と同じ詰め方） */
+.s-head + .pf-text { margin-top: calc(var(--s-40) * -1); margin-bottom: 0; }
+
+/* トップの写真の下に重ねる数字の帯 */
+.pf-hero-after { position: relative; z-index: 3; background: var(--canvas); padding-bottom: var(--s-16); }
+
+/* ---------- 棒で比べる ---------- */
+.pf-bars { margin-top: var(--s-32); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-32) var(--s-56); }
+.pf-bars--one { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+.pf-bar-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: var(--s-12); }
+.pf-bar-title small { margin-left: var(--s-12); font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.pf-bar { display: grid; grid-template-columns: 7.5em 1fr 8em; align-items: center; gap: var(--s-12); padding: 6px 0; }
+.pf-bar-name { font-size: 13px; color: var(--text-muted); }
+.pf-bar-track { display: block; height: 18px; border-radius: 4px; background: rgba(0,0,0,.05); overflow: hidden; }
+.pf-bar-track i { display: block; height: 100%; min-width: 4px; border-radius: 4px; background: #B4BEC8; }
+.pf-bar-val { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-bar.is-pita .pf-bar-name { color: var(--text); font-weight: 700; }
+.pf-bar.is-pita .pf-bar-track i { background: var(--action); }
+.pf-bar.is-pita .pf-bar-val { font-size: 16px; font-weight: 700; color: var(--action-deep); }
+
+/* ---------- 詳しく見る（折りたたみ） ---------- */
+.pf-more { margin-top: var(--s-32); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.pf-more summary { list-style: none; cursor: pointer; position: relative; padding: var(--s-16) var(--s-32) var(--s-16) 0; font-size: 14.5px; font-weight: 600; color: var(--action-deep); }
+.pf-more summary::-webkit-details-marker { display: none; }
+.pf-more summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.pf-more[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.pf-more > div { padding: var(--s-8) 0 var(--s-32); }
+
+/* ---------- 製品の種類・採用例（短く） ---------- */
+.pf-kinds { margin-top: var(--s-24); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--text); }
+.pf-kinds li { padding: var(--s-16) var(--s-16) var(--s-16) 0; border-right: 1px solid var(--hairline); }
+.pf-kinds li + li { padding-left: var(--s-16); }
+.pf-kinds li:last-child { border-right: 0; }
+.pf-kinds b { display: block; font-size: 16px; font-weight: 700; color: var(--text); }
+.pf-kinds span { display: block; margin-top: var(--s-4); font-size: 13.5px; line-height: 1.8; color: var(--text-muted); }
+.pf-gallery + .pf-text { margin-top: var(--s-24); }
+.pf-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-40); }
+.pf-cases li { padding-top: var(--s-16); border-top: 2px solid var(--action); }
+.pf-cases small { display: block; font-size: 13px; color: var(--text-muted); }
+.pf-cases b { display: block; margin-top: var(--s-8); font-family: var(--font-min); font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; line-height: 1.5; color: var(--text); }
+.pf-cases span { display: block; margin-top: var(--s-8); font-size: 14px; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .pf-bars, .pf-cases { grid-template-columns: minmax(0, 1fr); }
+  .pf-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-kinds li, .pf-kinds li + li { padding: var(--s-16) var(--s-12) var(--s-16) 0; border-right: 0; border-bottom: 1px solid var(--hairline); }
+  .pf-bar { grid-template-columns: 6.5em 1fr; }
+  .pf-bar-val { grid-column: 2; }
+  .pf-bar:not(.is-pita) .pf-bar-val { display: none; }
+}
+
+/* ---------- しくみの図（鉄球の落下） ---------- */
+.pf-mech { margin-top: var(--s-32); padding: var(--s-24) var(--s-24) var(--s-8); background: var(--surface); border-radius: var(--r-card); }
+.pf-mech-title { font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: .04em; }
+.pf-mech-head, .pf-mech-row { display: grid; grid-template-columns: 8.5em repeat(3, minmax(0, 1fr)); gap: var(--s-16); align-items: center; }
+.pf-mech-head { margin-top: var(--s-16); }
+.pf-mech-head span { text-align: center; font-size: 13px; font-weight: 700; color: var(--text); padding: 6px 0; border-radius: 999px; background: var(--canvas); }
+.pf-mech-head span:first-child { background: none; }
+.pf-mech-row { padding: var(--s-16) 0; border-top: 1px solid var(--hairline); margin-top: var(--s-16); }
+.pf-mech-row + .pf-mech-row { margin-top: 0; }
+.pf-mech-name { font-size: 15px; font-weight: 700; color: var(--text-muted); }
+.pf-mech-row.is-pita .pf-mech-name { color: var(--action-deep); }
+.pf-mech figure { text-align: center; }
+.pf-mech svg { width: 100%; max-width: 250px; height: auto; display: block; margin-inline: auto; }
+.pf-mech figcaption { margin-top: var(--s-4); font-size: 13.5px; line-height: 1.7; color: var(--text-muted); }
+.pf-mech figcaption b { color: var(--text); font-weight: 700; }
+.pf-mech-row.is-pita figcaption b { color: var(--action-deep); }
+@media (max-width: 900px) {
+  .pf-mech { padding: var(--s-16) var(--s-12) var(--s-4); }
+  .pf-mech-head, .pf-mech-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8); }
+  .pf-mech-head span:first-child { display: none; }
+  .pf-mech-head span { font-size: 11.5px; }
+  .pf-mech-name { grid-column: 1 / -1; }
+  .pf-mech figcaption { font-size: 11.5px; }
+}
