@@ -26,7 +26,7 @@ EN_PAGES = [
     "hotel.html", "realestate.html", "solar.html", "contact.html",
 ]
 # 日本語だけのページ（英語版から ../ で日本語版へ飛ばす）
-JA_ONLY = ["recruit.html", "workstyle.html", "news.html"]
+JA_ONLY = ["recruit.html", "workstyle.html", "news.html", "pitaform.html"]
 
 # ナビの現在地（英語版）
 ACTIVE = {
