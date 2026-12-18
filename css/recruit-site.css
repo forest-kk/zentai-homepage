@@ -1,0 +1,47 @@
+/* =========================================================
+   採用サイト（recruit.html / workstyle.html）専用のヘッダーとフッター
+   コーポレートサイトと分けて「採用サイトに来た」と分かるようにする
+   ========================================================= */
+
+/* ロゴ＋「採用サイト」の札 */
+.rc-brand { gap: var(--s-12); }
+.rc-brand-tag {
+  display: inline-flex; align-items: center;
+  font-size: 12px; font-weight: 700; letter-spacing: .14em; white-space: nowrap;
+  padding: 5px 10px 5px 12px; border-radius: var(--r-pill);
+  color: var(--action-deep); border: 1px solid currentColor;
+}
+.brand--footer .rc-brand-tag { color: rgba(255, 255, 255, .85); border-color: rgba(255, 255, 255, .45); }
+
+/* 採用サイトのナビは項目が多いので少し詰める */
+.site-header--recruit { gap: var(--s-24); }
+.site-header--recruit .gnav { gap: 0; }
+.site-header--recruit .gnav a { padding: var(--s-8) var(--s-12); letter-spacing: .04em; }
+
+/* コーポレートサイトへ戻る小さなリンク */
+.rc-corp-link {
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--text);
+  padding: var(--s-8) var(--s-12); border-radius: var(--r-pill);
+  border: 1px solid var(--hairline); background: rgba(255, 255, 255, .78);
+  transition: color .3s, border-color .3s, background .3s;
+}
+.rc-corp-link svg { width: 13px; height: 13px; }
+.rc-corp-link:hover { color: var(--text); border-color: var(--text-muted); background: var(--surface); }
+.site-header--recruit .rc-corp-link + .header-cta { margin-left: calc(var(--s-12) - var(--s-24)); }
+
+/* フッターのコーポレートサイトへのリンクは区切って置く */
+.rc-foot-corp { color: rgba(255, 255, 255, .85) !important; }
+.rc-foot-corp::after { content: " ↗"; }
+
+@media (max-width: 1240px) {
+  .site-header--recruit .gnav { display: none; }
+  .site-header--recruit .rc-corp-link { margin-left: auto; }
+  .site-header--recruit .menu-btn { display: block; }
+}
+@media (max-width: 640px) {
+  .site-header--recruit .rc-corp-link { display: none; }
+  .site-header--recruit .header-cta { margin-left: auto; }
+  .rc-brand { gap: var(--s-8); }
+  .rc-brand-tag { font-size: 11px; padding: 4px 8px 4px 10px; letter-spacing: .1em; }
+}

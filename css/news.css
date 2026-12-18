@@ -132,3 +132,12 @@
   .nw-pager-item.is-next { text-align: left; }
   .nw-videos { grid-template-columns: 1fr; }
 }
+
+/* ---------- お知らせカードの高さ合わせ ----------
+   題名の行数が違っても、説明文の始まりが横一列にそろうようにする（行の間隔はカードの下の余白で取る） */
+@supports (grid-template-rows: subgrid) {
+  .nw-grid { row-gap: 0; margin-bottom: calc(var(--s-24) * -1); }
+  .nw-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; margin-bottom: var(--s-24); }
+  .nw-card a { display: grid; grid-row: span 4; grid-template-rows: subgrid; height: auto; }
+  .nw-card-body { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+}

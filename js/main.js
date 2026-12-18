@@ -477,3 +477,101 @@
   );
 })();
 
+
+/* ---------- お問い合わせ・採用エントリーのフォーム ---------- */
+// <form class="cf" data-form="contact|entry"> を探して動かす（お問い合わせページ・採用ページ）。
+// 送信は /api/contact（api/contact.mjs）へ。画面の文字は HTML 側に日本語・英語で書いてあり、
+// ここでは表示・非表示を切り替えるだけ（ブラウザの自動翻訳が文字を書き換えても壊れないように）。
+//
+// 迷惑送信対策（Cloudflare Turnstile）: 下の TURNSTILE_SITEKEY にサイトキー（公開してよい方の鍵）を
+// 入れると、送信ボタンの上に確認欄が出る。空のあいだは何も読み込まない。
+(() => {
+  "use strict";
+  const TURNSTILE_SITEKEY = "0x4AAAAAAGZO6LcPQi5EYqrB";
+
+  const forms = [...document.querySelectorAll("form.cf[data-form]")];
+  if (!forms.length) return;
+
+  // Turnstile の確認欄を、各フォームの送信ボタンの上に出す
+  const widgets = new Map();
+  if (TURNSTILE_SITEKEY) {
+    forms.forEach((form) => {
+      const box = document.createElement("div");
+      box.className = "cf-turnstile";
+      form.querySelector(".cf-submit").before(box);
+      widgets.set(form, { box, id: null });
+    });
+    window.fkTurnstileReady = () => {
+      widgets.forEach((w) => {
+        w.id = window.turnstile.render(w.box, {
+          sitekey: TURNSTILE_SITEKEY,
+          language: document.documentElement.lang === "en" ? "en" : "ja",
+        });
+      });
+    };
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=fkTurnstileReady";
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  forms.forEach((form) => {
+    const done = form.parentElement.querySelector(".cf-done");
+    const error = form.querySelector(".cf-error:not(.cf-check)");
+    const check = form.querySelector(".cf-check"); // 確認（Turnstile）が済んでいないときの案内
+    const button = form.querySelector(".cf-submit");
+    const idle = form.querySelector(".cf-idle");
+    const busy = form.querySelector(".cf-busy");
+
+    const setBusy = (on) => {
+      button.disabled = on;
+      button.setAttribute("aria-busy", on ? "true" : "false");
+      idle.hidden = on;
+      busy.hidden = !on;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      if (check) check.hidden = true;
+      if (!form.reportValidity()) return;
+
+      // 確認欄があるのに、まだ確認が済んでいなければ送らずに案内する
+      const w = widgets.get(form);
+      const token = w && w.id !== null ? window.turnstile.getResponse(w.id) || "" : "";
+      if (w && !token) {
+        // 確認欄そのものが読み込めていない（広告ブロック等）ときは、電話・メールの案内を出す
+        if (w.id !== null && check) check.hidden = false; else error.hidden = false;
+        return;
+      }
+      setBusy(true);
+
+      const payload = { form: form.dataset.form, lang: document.documentElement.lang === "en" ? "en" : "ja" };
+      new FormData(form).forEach((v, k) => {
+        if (typeof v === "string" && k !== "cf-turnstile-response") payload[k] = v;
+      });
+      if (w) payload.turnstileToken = token;
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.code === "turnstile" ? "turnstile" : `status ${res.status}`);
+        }
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch (err) {
+        if (err.message === "turnstile" && check) check.hidden = false; else error.hidden = false;
+        setBusy(false);
+        // 確認は1回きりなので、送り直せるように新しくする
+        if (w && w.id !== null) window.turnstile.reset(w.id);
+      }
+    });
+  });
+})();
