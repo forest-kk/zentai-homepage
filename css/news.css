@@ -72,6 +72,7 @@
   padding-left: var(--s-12); border-left: 3px solid var(--action);
 }
 .nw-body a { color: var(--action-deep); border-bottom: 1px solid currentColor; word-break: break-all; }
+.nw-body a.btn { color: var(--text-onaccent); border-bottom: 0; word-break: normal; }
 
 .nw-gallery { margin-top: var(--s-32); display: grid; gap: var(--s-12); }
 .nw-gallery--1 { grid-template-columns: minmax(0, 480px); }
