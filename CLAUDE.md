@@ -11,7 +11,7 @@
 - 承認なしで変えてよいのは `*.html`、`en/`、`css/`、`js/`、`media/`、`data/`。それ以外（`api/`、`tools/`、`vercel.json`、`.github/`、`.claude/`、`CLAUDE.md` など）は管理者の承認が要るので、変える前に管理者に相談する
 - 頼まれていない所は変えない。`js/main.js` のフォームの送信と Turnstile の部分は変えない
 - 競合（コンフリクト）が `data/en-sync.json` だけなら、作業用ブランチに main を取り込み、`python3 tools/build_en.py` と `python3 tools/check_en.py --update` で作り直せばよい。ほかのファイルの競合は、作業を止めて管理者に連絡する
-- 英語版がある日本語ページ（トップ・会社概要・事業部・事業所一覧・関連リンク・安全と環境）を直したら、同じ作業の中で `en/` の同じページも同じ内容に英訳して直す。訳し方と用語は `tools/en_glossary.md`。最後に `python3 tools/build_en.py` と `python3 tools/check_en.py --update` を実行する（英語版が遅れているとプルリクエストのチェックが通らない）
+- 英語版がある日本語ページ（トップ・会社概要・事業部・事業所一覧・関連リンク・安全と環境・お問い合わせ・ピタフォーム・よくある質問）を直したら、同じ作業の中で `en/` の同じページも同じ内容に英訳して直す。訳し方と用語は `tools/en_glossary.md`。最後に `python3 tools/build_en.py` と `python3 tools/check_en.py --update` を実行する（英語版が遅れているとプルリクエストのチェックが通らない）
 
 ## お知らせの追加・修正
 - `news*.html` と `index.html` のお知らせ欄は自動生成なので、HTML を直接直さない
@@ -49,6 +49,12 @@
 - 人の顔・車のナンバー・書類や画面の文字が写っていたら、作業の前に総務担当者に確認する
 - 元の写真（jpg 等）はリポジトリに入れない
 - 写真や動画を同じ名前で差し替えたら、HTML の参照の `?v=日付` を新しくする（付けないと、前に見た人には最長7日、古いものが出続ける）
+
+## 検索とAI（ChatGPT など）に見つけてもらうために
+- ページごとに `<title>` と `<meta name="description">` を、そのページだけの内容で書く。探す人が使う言葉（品名・地名）を入れる
+- 構造化データや sitemap.xml は、公開のときに `tools/seo.py` が自動で足す。HTML に手で書かない
+- 住所・電話番号・従業員数・拠点の数・事業の内容が変わったら、ページのほかに `faq.html`、`en/faq.html`、`llms.txt`、`tools/seo.py` も直す（`llms.txt` と `tools/seo.py` は管理者の承認が要る）
+- 写真には、写っているものが分かる `alt` を書く
 
 ## お問い合わせ・エントリーのフォーム
 - お問い合わせは `contact.html`（英語は `en/contact.html`）、採用のエントリーは `recruit.html` の ENTRY 欄にある。どちらも `api/contact.mjs` が受け取り、メールで info@forest-kk.co.jp に届ける

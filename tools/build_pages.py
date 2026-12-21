@@ -10,7 +10,8 @@ Cloudflare Pages の設定：
 - 応答ヘッダー（検索に出さない・セキュリティ・写真のキャッシュ）は vercel.json から dist/_headers を作る。
   ヘッダーを変えるときは vercel.json だけを直せばよい。
 - 「検索に載せない」は仮の住所（*.pages.dev）だけに付ける。www.forest-kk.co.jp では検索に載る。
-- 前の公式サイトの住所からの転送は _redirects。sitemap.xml と robots.txt はここで作る。
+- 前の公式サイトの住所からの転送は _redirects。sitemap.xml と robots.txt はここで作る（robots.txt は検索もAIも断らない）。
+- 検索・AI向けの情報（canonical・hreflang・構造化データなど）は tools/seo.py が公開用のHTMLに足す。元のHTMLは変えない。
 - 1ファイル 25MiB を超えると Cloudflare Pages に載らないので、ここで止める。
 - 手元で試すときは出力先を指定する：python3 tools/build_pages.py /tmp/pages-test
   （出力先がすでにあって空でなければ止まる。古い中身を消さないため）
@@ -24,7 +25,9 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://www.forest-kk.co.jp'
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from seo import SITE, enrich, sitemap  # noqa: E402  検索・AI向けの情報
+
 LIMIT = 25 * 1024 * 1024  # Cloudflare Pages の1ファイルの上限
 ALWAYS_SKIP = {'vercel.json', '.vercelignore', '.gitignore', '.gitattributes'}
 # api/ は Vercel の関数。Cloudflare では静的ファイルとして見えてしまうので出さない（Cloudflare 用の関数は functions/ に置く）
@@ -99,13 +102,6 @@ def public_urls(text):
     return re.sub('(' + re.escape(SITE) + r'/[A-Za-z0-9/_-]+)\.html', r'\1', text)
 
 
-def sitemap(files):
-    pages = sorted(p for p in files if p.endswith('.html') and p != '404.html')
-    urls = [public_urls(f'{SITE}/{p}') for p in pages]
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-
-
 def main():
     out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist'))
     if os.path.exists(out) and os.listdir(out):
@@ -115,6 +111,9 @@ def main():
     too_big = [(p, os.path.getsize(os.path.join(ROOT, p))) for p in files if os.path.getsize(os.path.join(ROOT, p)) > LIMIT]
     if too_big:
         sys.exit('25MiB を超えるファイルは Cloudflare Pages に載りません：' + '、'.join(f'{p}（{s / 1048576:.1f}MiB）' for p, s in too_big))
+    with open(os.path.join(ROOT, 'data/news.json'), encoding='utf-8') as f:
+        news = {o['id']: o for o in json.load(f)}
+    pages = set(files)
     total = 0
     for p in files:
         src, dst = os.path.join(ROOT, p), os.path.join(out, p)
@@ -123,7 +122,7 @@ def main():
             with open(src, encoding='utf-8', newline='') as f:
                 text = f.read()
             with open(dst, 'w', encoding='utf-8', newline='') as f:
-                f.write(public_urls(text))
+                f.write(public_urls(enrich(p, text, pages, news) if p.endswith('.html') else text))
         else:
             shutil.copy2(src, dst)
         total += os.path.getsize(src)
@@ -131,7 +130,7 @@ def main():
         f.write(headers_file())
     shutil.copy2(os.path.join(ROOT, '_redirects'), os.path.join(out, '_redirects'))
     with open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8') as f:
-        f.write(sitemap(files))
+        f.write(sitemap(files, news))
     with open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     print(f'{len(files)} ファイル（{total / 1048576:.1f}MiB）と _headers を {out} に出しました')
