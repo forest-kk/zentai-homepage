@@ -291,8 +291,9 @@ html[lang="en"] .pf-limits li { grid-template-columns: 13em 1fr; }
 #data .pf-table th[scope="row"] { min-width: 11em; }
 
 /* 採用例の写真（第一化学の資料の写真。元が小さいので大きく引き伸ばさない） */
-.pf-steel { margin-top: var(--s-32); display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: var(--s-16); }
+.pf-steel { margin-top: var(--s-24); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-12); }
 .pf-steel img { width: 100%; height: auto; aspect-ratio: 5/3; object-fit: cover; display: block; border-radius: var(--r-card); }
 .pf-steel figcaption { margin-top: var(--s-8); font-size: 13px; color: var(--text-muted); }
 .pf-steel + .pf-src { margin-top: var(--s-16); }
-@media (max-width: 900px) { .pf-steel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); } }
+.pf-cases .pf-src { margin-top: var(--s-12); }
+@media (max-width: 900px) { .pf-steel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
