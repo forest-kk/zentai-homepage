@@ -260,3 +260,13 @@
   .lk-list a { grid-template-columns: 1fr auto; }
   .lk-logo { grid-column: 1 / -1; max-width: 220px; }
 }
+
+/* ---------- 個人情報保護方針・ページが見つからないとき ---------- */
+.pv-body > * { max-width: 860px; } /* 左端は上の見出しとそろえる */
+.pv-body h2 { margin: var(--s-40) 0 var(--s-12); font-size: 19px; font-weight: 700; color: var(--text); }
+.pv-body p, .pv-body li { font-size: 15px; line-height: 2; color: var(--text); overflow-wrap: anywhere; }
+.pv-body p + p { margin-top: var(--s-12); }
+.pv-body ul { margin-top: var(--s-8); padding-left: 1.4em; list-style: disc; }
+.pv-body a { color: var(--action-deep); border-bottom: 1px solid currentColor; }
+.nf-links { display: flex; flex-wrap: wrap; gap: var(--s-12); margin-top: var(--s-32); }
+.nf-links a { padding: var(--s-12) var(--s-24); border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; border: 0; }

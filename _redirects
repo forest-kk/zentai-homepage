@@ -1,0 +1,14 @@
+# 前の公式サイト（WordPress）の住所から、新しいページへの転送（Cloudflare Pages 用）
+# /company/ /office/ /contact/ /recruit/ /privacy/ /news/ は、同じ名前のページへ自動で移るので書かない
+/business /#business 301
+/business/ /#business 301
+/link /links 301
+/link/ /links 301
+/news/277 /news-271 301
+/news/277/ /news-271 301
+/news/page/* /news 301
+/news/:id /news-:id 301
+/news/:id/ /news-:id 301
+/feed/* /news 301
+/apple-touch-icon.png /media/icon-180.png 301
+/favicon.ico /media/favicon-32.png 301

@@ -7,3 +7,6 @@ data/
 CLAUDE.md
 .claude/
 .github/
+# Cloudflare Pages 専用（_redirects は組み立てのときに dist へ入れる）
+functions/
+_redirects

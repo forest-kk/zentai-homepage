@@ -9,6 +9,8 @@ Cloudflare Pages の設定：
   Vercel と Cloudflare で同じ中身が出るように、除外の一覧は .vercelignore の1か所だけで管理する。
 - 応答ヘッダー（検索に出さない・セキュリティ・写真のキャッシュ）は vercel.json から dist/_headers を作る。
   ヘッダーを変えるときは vercel.json だけを直せばよい。
+- 「検索に載せない」は仮の住所（*.pages.dev）だけに付ける。www.forest-kk.co.jp では検索に載る。
+- 前の公式サイトの住所からの転送は _redirects。sitemap.xml と robots.txt はここで作る。
 - 1ファイル 25MiB を超えると Cloudflare Pages に載らないので、ここで止める。
 - 手元で試すときは出力先を指定する：python3 tools/build_pages.py /tmp/pages-test
   （出力先がすでにあって空でなければ止まる。古い中身を消さないため）
@@ -22,6 +24,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://www.forest-kk.co.jp'
 LIMIT = 25 * 1024 * 1024  # Cloudflare Pages の1ファイルの上限
 ALWAYS_SKIP = {'vercel.json', '.vercelignore', '.gitignore', '.gitattributes'}
 # api/ は Vercel の関数。Cloudflare では静的ファイルとして見えてしまうので出さない（Cloudflare 用の関数は functions/ に置く）
@@ -81,9 +84,26 @@ def headers_file():
     for rule in cfg.get('headers', []):
         lines.append(to_glob(rule['source']))
         for h in rule['headers']:
-            lines.append(f"  {h['key']}: {h['value']}")
+            # 「検索に載せない」は仮の住所（*.pages.dev）だけに付ける。www.forest-kk.co.jp では載せる
+            if h['key'].lower() != 'x-robots-tag':
+                lines.append(f"  {h['key']}: {h['value']}")
         lines.append('')
+    for host in ('https://:project.pages.dev/*', 'https://:version.:project.pages.dev/*'):
+        lines += [host, '  X-Robots-Tag: noindex, nofollow', '']
     return '\n'.join(lines)
+
+
+def public_urls(text):
+    """Cloudflare Pages は /office.html を /office に移すので、絶対URL（canonical・llms.txt など）も .html の無い形にそろえる"""
+    text = re.sub(re.escape(SITE) + r'/((?:en/)?)index\.html', SITE + r'/\1', text)
+    return re.sub('(' + re.escape(SITE) + r'/[A-Za-z0-9/_-]+)\.html', r'\1', text)
+
+
+def sitemap(files):
+    pages = sorted(p for p in files if p.endswith('.html') and p != '404.html')
+    urls = [public_urls(f'{SITE}/{p}') for p in pages]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 
 
 def main():
@@ -99,10 +119,21 @@ def main():
     for p in files:
         src, dst = os.path.join(ROOT, p), os.path.join(out, p)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(src, dst)
+        if p.endswith('.html') or p == 'llms.txt':
+            with open(src, encoding='utf-8', newline='') as f:
+                text = f.read()
+            with open(dst, 'w', encoding='utf-8', newline='') as f:
+                f.write(public_urls(text))
+        else:
+            shutil.copy2(src, dst)
         total += os.path.getsize(src)
     with open(os.path.join(out, '_headers'), 'w', encoding='utf-8') as f:
         f.write(headers_file())
+    shutil.copy2(os.path.join(ROOT, '_redirects'), os.path.join(out, '_redirects'))
+    with open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write(sitemap(files))
+    with open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     print(f'{len(files)} ファイル（{total / 1048576:.1f}MiB）と _headers を {out} に出しました')
 
 
