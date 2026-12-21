@@ -487,7 +487,10 @@
 // 入れると、送信ボタンの上に確認欄が出る。空のあいだは何も読み込まない。
 (() => {
   "use strict";
-  const TURNSTILE_SITEKEY = "0x4AAAAAAGZO6LcPQi5EYqrB";
+  // 会社の Cloudflare アカウントの鍵。Vercel（*.vercel.app）は、やめるまで前の鍵のまま（秘密鍵と対になっているため）
+  const TURNSTILE_SITEKEY = location.hostname.endsWith(".vercel.app")
+    ? "0x4AAAAAAGZO6LcPQi5EYqrB"
+    : "0x4AAAAAAG5vSqfwcmWnUU33";
 
   const forms = [...document.querySelectorAll("form.cf[data-form]")];
   if (!forms.length) return;
