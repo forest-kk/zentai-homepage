@@ -26,7 +26,7 @@ EN_PAGES = [
     "hotel.html", "realestate.html", "solar.html", "contact.html", "pitaform.html",
 ]
 # 日本語だけのページ（英語版から ../ で日本語版へ飛ばす）
-JA_ONLY = ["recruit.html", "workstyle.html", "news.html"]
+JA_ONLY = ["recruit.html", "workstyle.html", "news.html", "privacy.html"]
 
 # ナビの現在地（英語版）
 ACTIVE = {
@@ -133,7 +133,7 @@ def footer_en(ja_footer):
     </div>
     <div class="foot-bottom">
       <p>© 2026 FOREST Co., Ltd. All Rights Reserved.</p>
-      <a href="https://www.forest-kk.co.jp/privacy/"{EXT} hreflang="ja">Privacy Policy (Japanese)</a>
+      <a href="../privacy.html"{EXT} hreflang="ja">Privacy Policy (Japanese)</a>
     </div>
   </div>
 </footer>"""

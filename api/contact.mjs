@@ -10,9 +10,7 @@
 //                         先に js/main.js の TURNSTILE_SITEKEY を入れて公開してから設定すること
 //                         （逆の順だと、確認欄の無い画面からの送信がすべて断られる）
 //
-// 公開先を Cloudflare に移すときは、handleContact をそのまま Pages Functions から呼べばよい。
-
-import { createHash } from "node:crypto";
+// Cloudflare Pages では functions/api/contact.js が handleContact を呼ぶ（環境変数は Cloudflare 側にも同じ名前で登録する）。
 
 const DEFAULT_TO = "info@forest-kk.co.jp";
 
@@ -169,7 +167,7 @@ export async function handleContact(request, env) {
   if (env.TURNSTILE_SECRET_KEY) {
     const result = await verifyTurnstile(body.turnstileToken, env.TURNSTILE_SECRET_KEY.trim(), request);
     if (result === "config") {
-      console.error("Turnstile: 秘密鍵（TURNSTILE_SECRET_KEY）が正しくありません。Vercel の環境変数を確かめてください");
+      console.error("Turnstile: 秘密鍵（TURNSTILE_SECRET_KEY）が正しくありません。公開先（Cloudflare か Vercel）の環境変数を確かめてください");
       return json({ error: "送信の確認が正しく設定されていません" }, 503);
     }
     if (result !== "ok") return json({ error: "送信の確認ができませんでした", code: "turnstile" }, 400);
@@ -188,7 +186,8 @@ export async function handleContact(request, env) {
 
   // 同じ内容の送信は、24時間以内なら1通だけ届ける（Resend の Idempotency-Key）。
   // 画面のエラーで何度も送り直されたとき、同じお問い合わせが重複して届かないようにする
-  const idempotencyKey = `${kind}-${createHash("sha256").update(JSON.stringify(lines)).digest("hex")}`;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(lines)));
+  const idempotencyKey = `${kind}-${[...new Uint8Array(digest)].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
