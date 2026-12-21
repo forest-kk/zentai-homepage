@@ -1,21 +1,42 @@
-# 株式会社フォレスト
+# 株式会社フォレスト（FOREST Co., Ltd.）
 
-> 熊本県山鹿市の会社。1950年創業の製材業から始まり、木材（パレット・木箱）、物流・包装、運送、タイヤ販売、織布、ホテル、不動産、太陽光発電の事業を行う。精密機器・半導体製造装置向けの防振パレット・防振梱包材「ピタフォーム」を設計・製作している。
+> 熊本県山鹿市に本社を置く、1950年創業の会社。木材（木製パレット・木箱）、物流・包装、運送、織布、タイヤ販売、ホテル、不動産、太陽光発電の8つの事業を行う。精密機器・半導体製造装置向けの防振パレット・防振梱包材「ピタフォーム」を設計・製作している。
+
+- 本社：〒861-0603 熊本県山鹿市鹿北町岩野15
+- 電話：0968-32-3101 ／ FAX：0968-32-3106 ／ メール：info@forest-kk.co.jp
+- 代表取締役社長：小田 英輝 ／ 創業：1950年8月 ／ 設立：1972年6月 ／ 資本金：3,000万円 ／ 従業員：66名
+- 拠点：熊本・福岡・佐賀に15か所（事業所4、営業倉庫8、賃貸ビル2、ホテル1）
+- 子会社：株式会社カリク（100%子会社、運送）
 
 ## 防振パレット・防振梱包材（ピタフォーム）
 
 - [防振パレット・防振梱包材 ピタフォーム](https://www.forest-kk.co.jp/pitaform.html): 輸送振動を抑える防振材ピタフォーム15S（株式会社第一化学製、スチレン系エラストマーの架橋発泡体）を、パレット・厘木・スキッドに組み込んで1枚から製作。試験データ（トラック輸送の振動試験で10Hz以上に高い防振効果、鉄道輸送でピタ厘木は木製厘木の約半分まで振動が減衰、航空輸送で衝撃の最大値が13G弱から4G弱）、試験条件、共振点（5〜8Hz）などの注意点、進め方、よくある質問、技術資料の請求フォーム。
 
-## 会社と事業
+## 事業
 
-- [会社概要](https://www.forest-kk.co.jp/company.html): 代表挨拶、企業理念、会社概要、沿革
-- [物流・包装事業部](https://www.forest-kk.co.jp/logistics.html): 保管・梱包・輸送、倉庫一覧、取扱品目
-- [木材事業部](https://www.forest-kk.co.jp/wood.html): 製材、木製パレット・木箱の製作
-- [運送事業部](https://www.forest-kk.co.jp/transport.html): 子会社カリクによる運送
-- [拠点](https://www.forest-kk.co.jp/office.html): 本社・工場・倉庫の所在地
+- [木材事業部](https://www.forest-kk.co.jp/wood.html): 木製パレット、木箱、梱包材の製造・販売と、梱包作業の請負。原木の調達から製材、組立まで自社で行う。パレット1枚の相談から対応。輸出向けの熱処理に対応（1999年に熱処理認定工場）
+- [物流・包装事業部](https://www.forest-kk.co.jp/logistics.html): パレット・包装資材の販売、熊本・福岡・佐賀の営業倉庫8か所での保管・梱包・入出庫・在庫管理（営業倉庫の認可 第6784号）。FLC山鹿（延床5,544㎡、2026年2月竣工）、合志倉庫（1,500坪）
+- [運送事業部](https://www.forest-kk.co.jp/transport.html): 子会社の株式会社カリクが、車両17台で九州・中国地方へ配送
+- [タイヤ販売事業部](https://www.forest-kk.co.jp/tire.html): ブリヂストンの正規販売店「タイヤパークフォレスト」（熊本県山鹿市杉948-1、電話 0968-44-8880）。タイヤの販売・交換、4輪アライメント測定
+- [織布事業部](https://www.forest-kk.co.jp/weaving.html): 医療用綿布やタイヤ用素材などの工業用織布を、エアージェット織機で製造。1986年に生産開始
+- [ホテル事業部](https://www.forest-kk.co.jp/hotel.html): 「スーパーホテル熊本・山鹿」（101室、天然温泉「山鹿灯籠の湯」）をフランチャイズで運営
+- [不動産事業部](https://www.forest-kk.co.jp/realestate.html): オフィスビル（熊本市のフォレストビル水道町、福岡市のフォレストビル東比恵）と倉庫の賃貸
+- [太陽光発電事業部](https://www.forest-kk.co.jp/solar.html): 山鹿・鹿北・大津・鳥栖の6か所で太陽光発電・売電。2012年9月に売電開始
+
+## 会社
+
+- [よくある質問](https://www.forest-kk.co.jp/faq.html): 特注のパレット、熱処理、保管と梱包、配送できる地域、タイヤ交換、オフィスの賃貸、採用など
+- [会社概要](https://www.forest-kk.co.jp/company.html): 代表挨拶、企業理念、基本情報、沿革
+- [事業所一覧](https://www.forest-kk.co.jp/office.html): 15拠点の所在地と連絡先
+- [安全と環境への取り組み](https://www.forest-kk.co.jp/sustainability.html): 安全五原則、熱中症対策、木の皮や端材の活用
+- [採用情報](https://www.forest-kk.co.jp/recruit.html): 募集要項、働く人の声、エントリーフォーム
+- [働く環境](https://www.forest-kk.co.jp/workstyle.html): 1日の流れ、給与・休日（年間休日120日）、福利厚生
+- [お知らせ](https://www.forest-kk.co.jp/news.html): 会社の最新情報
 - [お問い合わせ](https://www.forest-kk.co.jp/contact.html): 電話 0968-32-3101、フォーム
 
 ## English
 
-- [FOREST Co., Ltd. (English)](https://www.forest-kk.co.jp/en/index.html)
+- [FOREST Co., Ltd. (English)](https://www.forest-kk.co.jp/en/index.html): Founded in 1950 in Yamaga City, Kumamoto Prefecture, Japan. Lumber (wooden pallets and crates), logistics and packaging, transport, weaving, tire sales, hotels, real estate, and solar power.
 - [Pitaform anti-vibration pallets and packaging (English)](https://www.forest-kk.co.jp/en/pitaform.html): Pallets, dunnage and skids with Pitaform 15S (a cross-linked styrenic elastomer foam made by Daiichi Kagaku Co., Ltd.) for precision and semiconductor equipment transport. Built to the load, from a single unit, in Kumamoto, Japan. Test data (truck vibration tests: very high vibration control at 10 Hz and above; rail: vibration about half that of wooden dunnage; air: peak shock just under 13 G outside the crate vs. just under 4 G on the Pita Skid; test results, not guaranteed), test conditions, limits such as resonance at 5–8 Hz, process, FAQ, and an inquiry form in English.
+- [FAQ (English)](https://www.forest-kk.co.jp/en/faq.html)
+- [Contact (English)](https://www.forest-kk.co.jp/en/contact.html)

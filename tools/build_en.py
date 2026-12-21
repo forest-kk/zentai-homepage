@@ -23,7 +23,7 @@ EN = ROOT / "en"
 EN_PAGES = [
     "index.html", "company.html", "sustainability.html", "office.html", "links.html",
     "wood.html", "logistics.html", "transport.html", "tire.html", "weaving.html",
-    "hotel.html", "realestate.html", "solar.html", "contact.html", "pitaform.html",
+    "hotel.html", "realestate.html", "solar.html", "contact.html", "pitaform.html", "faq.html",
 ]
 # 日本語だけのページ（英語版から ../ で日本語版へ飛ばす）
 JA_ONLY = ["recruit.html", "workstyle.html", "news.html", "privacy.html"]
@@ -121,6 +121,7 @@ def footer_en(ja_footer):
         <a href="../news.html" hreflang="ja">News (Japanese)</a>
         <a href="../recruit.html" hreflang="ja"{EXT}>Careers (Japanese)</a>
         <a href="../workstyle.html" hreflang="ja"{EXT}>Working at FOREST (Japanese)</a>
+        <a href="faq.html">FAQ</a>
         <a href="links.html">Links</a>
         <a href="contact.html">Contact</a>
       </nav>

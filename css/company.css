@@ -270,3 +270,8 @@
 .pv-body a { color: var(--action-deep); border-bottom: 1px solid currentColor; }
 .nf-links { display: flex; flex-wrap: wrap; gap: var(--s-12); margin-top: var(--s-32); }
 .nf-links a { padding: var(--s-12) var(--s-24); border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; border: 0; }
+
+/* ---------- よくある質問（開閉の部品は pitaform.css の .pf-faq） ---------- */
+.fq-body .cp-h2 { font-size: clamp(20px, 2.2vw, 26px); }
+.fq-body .pf-faq + .cp-h2 { margin-top: var(--s-56); }
+.fq-body .pf-faq a { color: var(--action-deep); border-bottom: 1px solid currentColor; }
