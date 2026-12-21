@@ -63,7 +63,11 @@
       },
       { threshold: 0.6 }
     );
-    $$("[data-count]").forEach((el) => ioCount.observe(el));
+    // HTML には最終の値が入っている（検索やAIが読むため）。画面では 0 から数えあげる
+    $$("[data-count]").forEach((el) => {
+      el.textContent = "0";
+      ioCount.observe(el);
+    });
   }
 
   function animateCount(el) {
