@@ -5,6 +5,7 @@
 // 必要な環境変数（Vercel の Settings → Environment Variables）
 //   RESEND_API_KEY        Resend の API キー
 //   CONTACT_TO            届け先のメールアドレス（省略時は info@forest-kk.co.jp）
+//   CONTACT_FROM          差出人（省略時は Resend の共用アドレス onboarding@resend.dev。Cloudflare では functions/api/contact.js が会社の住所を入れる）
 //   TURNSTILE_SECRET_KEY  Cloudflare Turnstile（迷惑送信対策）の秘密鍵。
 //                         入れると、Turnstile の確認を通った送信だけを受け付ける。
 //                         先に js/main.js の TURNSTILE_SITEKEY を入れて公開してから設定すること
@@ -198,7 +199,7 @@ export async function handleContact(request, env) {
         "Idempotency-Key": idempotencyKey,
       },
       body: JSON.stringify({
-        from: "株式会社フォレスト ホームページ <onboarding@resend.dev>",
+        from: env.CONTACT_FROM || "株式会社フォレスト ホームページ <onboarding@resend.dev>",
         to: [to],
         reply_to: email,
         subject: def.subject(body),
