@@ -7,5 +7,6 @@ export const onRequestPost = ({ request, env }) => {
     console.error("TURNSTILE_SECRET_KEY が未設定です。Cloudflare Pages の「変数とシークレット」に登録して、デプロイし直してください");
     return Response.json({ error: "送信の確認が設定されていません" }, { status: 503 });
   }
-  return handleContact(request, env);
+  // 差出人は会社の住所（forest-kk.co.jp は Resend で確認済み。共用の住所だと迷惑メールに入りやすい）
+  return handleContact(request, { CONTACT_FROM: "株式会社フォレスト ホームページ <noreply@forest-kk.co.jp>", ...env });
 };
