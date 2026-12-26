@@ -3,7 +3,6 @@
     "deny": [
       "Bash(vercel:*)",
       "Bash(npx vercel:*)",
-      "Bash(gh pr merge:*)",
       "Bash(gh repo delete:*)",
       "Bash(gh repo edit:*)",
       "Bash(gh api:*)",
@@ -14,8 +13,6 @@
       "Bash(git branch -D:*)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
-      "Edit(./css/**)",
-      "Edit(./js/**)",
       "Edit(./tools/**)",
       "Edit(./.claude/**)",
       "Edit(./CLAUDE.md)",
